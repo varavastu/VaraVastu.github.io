@@ -60,18 +60,23 @@ nav ul a{color:#d9d3c4;text-decoration:none;font-size:14px;font-weight:500}nav u
 section{padding:96px 0}
 .sh{max-width:760px;margin-bottom:44px}.sh h2{font-size:clamp(36px,4.4vw,56px);margin:14px 0 16px}.sh h2 em{font-style:italic;color:var(--gold2)}.dark .sh h2 em{color:var(--gold)}.sh p{color:var(--mute);font-size:16.5px;margin:0}
 .dark{background:var(--navy);color:#ece6d8}.dark .sh p{color:#a8a597}
-.storyg{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.storyg{max-width:860px}
 @media(max-width:960px){.storyg{grid-template-columns:1fr}}
 .storytxt p{color:var(--mute);font-size:16.5px;margin:0 0 16px}.storytxt .lead{font:italic 400 clamp(22px,2.3vw,28px)/1.4 var(--serif);color:var(--ink)}
 .vara{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
 .vara .vw{font:500 44px var(--serif);letter-spacing:.18em;color:var(--gold2)}.vara b{display:block;font-weight:700}.vara span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}.vara span b{display:inline;color:var(--gold2)}
 @media(max-width:560px){.vara{grid-template-columns:1fr;gap:8px}.vara .vw{font-size:38px}}
-.founders{display:grid;gap:18px}
-.fcard{background:var(--navy);color:#ece6d8;border-radius:24px;padding:28px;position:relative;overflow:hidden}
-.fcard::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(205,164,85,.25)}
-.mono{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:500 22px var(--serif);color:var(--gold);letter-spacing:.06em}
-.fyr{position:absolute;right:28px;top:26px;text-align:right}.fyr b{display:block;font:500 46px var(--serif);color:var(--gold);line-height:1}.fyr span{font-size:12px;color:#a8a597;letter-spacing:.04em}
-.fcard h3{font-size:30px;margin:16px 0 2px}.fcard .role{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}.fcard p{color:#b6b1a4;margin:12px 0 0;font-size:15px}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}@media(max-width:860px){.founders{grid-template-columns:1fr}}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.fhead{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.mono{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:500 18px var(--serif);color:var(--gold2)}
+.fcard h3{font-size:24px;margin:0}.fcard .role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.fyr{text-align:right}.fyr b{display:block;font:500 32px var(--serif);color:var(--gold2);line-height:1}.fyr>span{font-size:11.5px;color:var(--mute)}
+.fcard p{color:var(--mute);margin:14px 0 0;font-size:14.5px}
+@media(max-width:560px){.fhead{grid-template-columns:auto 1fr}.fyr{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}.fyr b{display:inline;font-size:26px}}
+.lenses{margin-top:22px;padding:24px 26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(205,164,85,.10),rgba(205,164,85,.02))}
+.lk{font:italic 500 26px var(--serif);color:var(--ink)}.lenses p{color:var(--mute);margin:8px 0 14px;font-size:15px;max-width:900px}
+.lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}.lrow span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px}.lrow b{color:var(--gold2)}.lrow .lx{background:none;border:0;padding:0;color:var(--gold2);font:500 22px var(--serif)}
 .appr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){.appr{grid-template-columns:1fr 1fr}}@media(max-width:560px){.appr{grid-template-columns:1fr}}
 .appr div{border-top:1px solid var(--gold);padding-top:16px}.appr b{font:500 24px var(--serif);display:block}.appr p{color:#a8a597;margin:6px 0 0;font-size:14.5px}
 .cwide{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:linear-gradient(120deg,rgba(205,164,85,.12),rgba(255,255,255,.02))}.cwide h3{margin:6px 0 6px}.addon{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--navy);background:var(--gold);border-radius:999px;padding:3px 10px}.cgo{color:var(--gold);font-weight:700;white-space:nowrap}@media(max-width:700px){.cwide{grid-template-columns:1fr}}
@@ -201,10 +206,15 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
    <p>Our devotion to the science of directions was not born in a classroom. It was forged in a real-world crisis, and it bridges ancient, time-tested wisdom with the exacting, mathematical demands of modern architecture.</p>
    <div class="vara"><div class="vw">VARA</div><div><b>In Sanskrit, <i>vara</i> means a boon, a sanctuary, a choicest blessing.</b><span>For us it carries a deeper meaning too: <b>VA</b> for Vinayak and <b>RA</b> for Ravi, father and son, custodians of one practice.</span></div></div>
   </div>
-  <div class="founders">
-   <div class="fcard reveal"><div class="mono">RC</div><div class="fyr"><b>30+</b><span>years of field experience</span></div><h3>Ravi Chaudhary</h3><div class="role">The compass man</div><p>Known for carrying a magnetic compass wherever he goes, Ravi reads the energy of a structure almost instantly. His career spans commercial hubs, industrial warehouses, hospitality and culinary spaces: large-scale ventures tuned for stability and growth.</p></div>
-   <div class="fcard reveal"><div class="mono">VC</div><div class="fyr"><b>6</b><span>years of residential practice</span></div><h3>Vinayak Chaudhary</h3><div class="role">Certified Vastu specialist</div><p>Vinayak looks at spaces through the lens of precision: 22.5° Angular Division and exact mathematical mapping. He specialises in modern apartments, townhouses and luxury villas, with zero-demolition remedies that rebalance a home without breaking a single brick.</p></div>
-  </div>
+ </div>
+ <div class="founders">
+  <div class="fcard reveal"><div class="fhead"><div class="mono">RC</div><div><h3>Ravi Chaudhary</h3><div class="role">The compass man</div></div><div class="fyr"><b>30+</b><span>years in the field</span></div></div><p>Known for carrying a magnetic compass wherever he goes, Ravi reads the energy of a structure almost instantly. His career spans commercial hubs, industrial warehouses, hospitality and culinary spaces: large-scale ventures tuned for stability and growth.</p></div>
+  <div class="fcard reveal"><div class="fhead"><div class="mono">VC</div><div><h3>Vinayak Chaudhary</h3><div class="role">Certified Vastu specialist</div></div><div class="fyr"><b><span class="yrs" data-since="2020">6</span>+</b><span>years in residential practice</span></div></div><p>Vinayak looks at spaces through the lens of precision: 22.5° Angular Division and exact mathematical mapping. He specialises in modern apartments, townhouses and luxury villas, with zero-demolition remedies that rebalance a home without breaking a single brick.</p></div>
+ </div>
+ <div class="lenses reveal">
+  <div class="lk">Two lenses, one report</div>
+  <p>Every VARA report passes through both lenses before it reaches you: Ravi's decades of on-site field experience and Vinayak's precise angular mapping. Each finding is checked from both sides, so the consultation you receive reflects the best of our knowledge and the full depth of our experience.</p>
+  <div class="lrow"><span><b>Field</b> · reading the structure on site</span><span class="lx">+</span><span><b>Precision</b> · 22.5° angular mapping</span><span class="lx">=</span><span><b>One reviewed report</b></span></div>
  </div>
 </div></section>
 
@@ -340,7 +350,7 @@ const rad=d=>d*Math.PI/180,norm=a=>((a%360)+360)%360,P=(r,a)=>[r*Math.sin(rad(a)
 const wedge=(r0,r1,a0,a1)=>{const[x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0),l=a1-a0>180?1:0;return r0?`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`:`M0 0L${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}Z`};
 const zoneOf=b=>Math.floor(((b+11.25)%360)/22.5);
 const HANDF="VaraHand, 'Reenie Beanie', 'Segoe Print', cursive",SANS='Manrope, system-ui, sans-serif',HAND="Caveat, 'Segoe Print', 'Bradley Hand', cursive",SERIF="'Cormorant Garamond', Georgia, serif";
-$('#yr').textContent=new Date().getFullYear();
+$('#yr').textContent=new Date().getFullYear();document.querySelectorAll('.yrs').forEach(e=>{const n=new Date().getFullYear()-(+e.dataset.since);if(n>=6)e.textContent=n});
 
 /* contact */
 const wa=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello VARA Vastu, I would like to book a consultation.')}`,ig=`https://instagram.com/${CONTACT.instagram}`,ml=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Vastu consultation enquiry')}`;
