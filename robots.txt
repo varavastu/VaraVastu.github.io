@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://varavastu.github.io/sitemap.xml
