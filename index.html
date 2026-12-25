@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VARA Vastu · Angular Division Vastu Consultancy, UAE</title>
-<meta name="description" content="VARA Vastu analyses homes and offices across the UAE with precise angular division: true north to the degree, the 16 directional zones, the 32 entrance positions and remedies that need no demolition.">
+<meta name="description" content="VARA Vastu brings 30+ years of field experience to homes and offices across the UAE, with precise angular division: true north to the degree, the 16 directional zones, the 32 entrance positions and remedies that need no demolition.">
 <meta property="og:title" content="VARA Vastu · Angular Division Vastu Consultancy">
 <meta property="og:description" content="See how a precise Vastu analysis of a UAE home is done: centre, true north, 16 zones and 32 entrance positions.">
 <meta property="og:url" content="https://varavastu.github.io/">
@@ -60,6 +60,20 @@ nav ul a{color:#d9d3c4;text-decoration:none;font-size:14px;font-weight:500}nav u
 section{padding:96px 0}
 .sh{max-width:760px;margin-bottom:44px}.sh h2{font-size:clamp(36px,4.4vw,56px);margin:14px 0 16px}.sh h2 em{font-style:italic;color:var(--gold2)}.dark .sh h2 em{color:var(--gold)}.sh p{color:var(--mute);font-size:16.5px;margin:0}
 .dark{background:var(--navy);color:#ece6d8}.dark .sh p{color:#a8a597}
+.storyg{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+@media(max-width:960px){.storyg{grid-template-columns:1fr}}
+.storytxt p{color:var(--mute);font-size:16.5px;margin:0 0 16px}.storytxt .lead{font:italic 400 clamp(22px,2.3vw,28px)/1.4 var(--serif);color:var(--ink)}
+.vara{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.vara .vw{font:500 44px var(--serif);letter-spacing:.18em;color:var(--gold2)}.vara b{display:block;font-weight:700}.vara span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}.vara span b{display:inline;color:var(--gold2)}
+@media(max-width:560px){.vara{grid-template-columns:1fr;gap:8px}.vara .vw{font-size:38px}}
+.founders{display:grid;gap:18px}
+.fcard{background:var(--navy);color:#ece6d8;border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.fcard::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(205,164,85,.25)}
+.mono{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:500 22px var(--serif);color:var(--gold);letter-spacing:.06em}
+.fyr{position:absolute;right:28px;top:26px;text-align:right}.fyr b{display:block;font:500 46px var(--serif);color:var(--gold);line-height:1}.fyr span{font-size:12px;color:#a8a597;letter-spacing:.04em}
+.fcard h3{font-size:30px;margin:16px 0 2px}.fcard .role{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}.fcard p{color:#b6b1a4;margin:12px 0 0;font-size:15px}
+.appr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){.appr{grid-template-columns:1fr 1fr}}@media(max-width:560px){.appr{grid-template-columns:1fr}}
+.appr div{border-top:1px solid var(--gold);padding-top:16px}.appr b{font:500 24px var(--serif);display:block}.appr p{color:#a8a597;margin:6px 0 0;font-size:14.5px}
 .study{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center}
 @media(max-width:960px){.study{grid-template-columns:1fr}}
 .desk{background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(160deg,#ddd1ba,#c6b698);background-size:5px 5px,100% 100%;border-radius:26px;padding:36px 30px;position:relative;overflow:hidden}
@@ -155,19 +169,47 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
 </svg>
 
 <nav><div class="wrap"><a class="brand" href="#top" aria-label="VARA Vastu home"><img src="assets/vara-logo-light.png" alt="VARA Vastu"></a>
-<ul><li><a href="#studies">Sample studies</a></li><li><a href="#report">The report</a></li><li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li></ul>
+<ul><li><a href="#story">Our story</a></li><li><a href="#studies">Sample studies</a></li><li><a href="#report">The report</a></li><li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li></ul>
 <div class="navr"><a class="ico" id="navWa" aria-label="WhatsApp VARA Vastu" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a><a class="ico" id="navIg" aria-label="VARA Vastu on Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a><a class="cta" href="#contact">Book a consultation</a></div></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
  <div><div class="k">Angular Division Vastu · UAE</div>
   <h1>Your home, read to the <em>degree</em>.</h1>
-  <p>VARA Vastu studies a home the way it actually sits on the ground: its true centre, true north, sixteen directional zones and thirty-two entrance positions. For UAE apartments, villas, townhouses and offices, where walls can't move but the balance of a space still can.</p>
+  <p>Backed by more than 30 years of on-site experience, VARA Vastu studies a home the way it actually sits on the ground: its true centre, true north, sixteen directional zones and thirty-two entrance positions. For UAE apartments, villas, townhouses and offices, where walls can't move but the balance of a space still can.</p>
   <div class="row"><a class="cta" href="#contact">Book a consultation</a><a class="cta ghost" href="#studies">See sample studies</a></div>
-  <div class="stats"><div><b>16</b><span>zones of 22.5°</span></div><div><b>32</b><span>entrance positions</span></div><div><b>5</b><span>elements balanced</span></div><div><b>0</b><span>walls broken</span></div></div>
+  <div class="stats"><div><b>30+</b><span>years in the field</span></div><div><b>16</b><span>zones of 22.5°</span></div><div><b>32</b><span>entrance positions</span></div><div><b>0</b><span>walls broken</span></div></div>
  </div>
  <div class="sheetwrap"><div class="sheet b" id="heroB"></div><div class="sheet" id="heroA"></div><span class="tag" style="left:-10px;top:-46px">every room, every zone</span></div>
 </div></header>
 <div class="strip" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="story" style="background:var(--paper);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="sh reveal"><div class="k">Our story</div><h2>Born from a home that <em>failed</em> us</h2></div>
+ <div class="storyg">
+  <div class="reveal storytxt">
+   <p class="lead">Years ago, our family stood where many of our clients stand today. We lived in a home with a severe, unseen structural Vastu defect. In the space of three years it brought not one but three serious setbacks, until we had no choice but to leave and sell the property.</p>
+   <p>Standing amid that displacement, we understood that a house is never just brick, mortar and steel. It is a living ecosystem that can either carry a family forward or quietly hold it back. We vowed to master the language of spaces, so that no other family or business would suffer the same friction.</p>
+   <p>Our devotion to the science of directions was not born in a classroom. It was forged in a real-world crisis, and it bridges ancient, time-tested wisdom with the exacting, mathematical demands of modern architecture.</p>
+   <div class="vara"><div class="vw">VARA</div><div><b>In Sanskrit, <i>vara</i> means a boon, a sanctuary, a choicest blessing.</b><span>For us it carries a deeper meaning too: <b>VA</b> for Vinayak and <b>RA</b> for Ravi, father and son, custodians of one practice.</span></div></div>
+  </div>
+  <div class="founders">
+   <div class="fcard reveal"><div class="mono">RC</div><div class="fyr"><b>30+</b><span>years of field experience</span></div><h3>Ravi Chaudhary</h3><div class="role">The compass man</div><p>Known for carrying a magnetic compass wherever he goes, Ravi reads the energy of a structure almost instantly. His career spans commercial hubs, industrial warehouses, hospitality and culinary spaces: large-scale ventures tuned for stability and growth.</p></div>
+   <div class="fcard reveal"><div class="mono">VC</div><div class="fyr"><b>6</b><span>years of residential practice</span></div><h3>Vinayak Chaudhary</h3><div class="role">Certified Vastu specialist</div><p>Vinayak looks at spaces through the lens of precision: 22.5° Angular Division and exact mathematical mapping. He specialises in modern apartments, townhouses and luxury villas, with zero-demolition remedies that rebalance a home without breaking a single brick.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="dark" id="approach"><div class="wrap">
+ <div class="sh reveal"><div class="k">The VARA approach</div><h2>Beyond the eight-direction <em>grid</em></h2><p>Traditional assessments often lay a rigid eight-direction grid over a plan. Modern UAE homes rarely fit it: irregular plots, angled towers, rooms that cross several directions. VARA works differently.</p></div>
+ <div class="appr">
+  <div class="reveal"><b>Magnetic north, verified</b><p>Orientation is confirmed on site with a compass, so every reading starts from where the building actually faces.</p></div>
+  <div class="reveal"><b>The Brahmasthan as zero point</b><p>The true geometric centre is mapped first; the whole home is read outward from it.</p></div>
+  <div class="reveal"><b>16 sub-sectors of 22.5°</b><p>A full 360° field, divided precisely, so rooms that span two directions are measured, not guessed.</p></div>
+  <div class="reveal"><b>Scored, not just described</b><p>A proprietary scoring framework and a zone-wise heat map show where a layout is strong and where it needs attention, floor by floor.</p></div>
+  <div class="reveal"><b>Remedies without demolition</b><p>Colour, elements, placement and symbolic corrections, delivered in a clear, practical sequence.</p></div>
+  <div class="reveal"><b>Commercial and residential</b><p>From warehouses and hospitality to apartments and villas, three decades of spaces, one method.</p></div>
+ </div>
+</div></section>
 
 <section id="studies"><div class="wrap">
  <div class="sh reveal"><div class="k">From the drawing board</div><h2>How a plan is <em>studied</em></h2><p>Every consultation starts on the actual drawing. The plan is centred, turned to true north and divided into sixteen zones, first by hand and then in the digital report. The plans below are samples prepared for illustration.</p></div>
@@ -208,7 +250,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
  </div>
 </div></section>
 
-<section style="background:var(--paper)"><div class="wrap quote reveal"><div class="k" style="justify-content:center">The VARA approach</div><blockquote>“A home cannot always be rebuilt. It can always be understood, and once it is understood, it can be balanced.”</blockquote><cite>VARA Vastu</cite></div></section>
+<section style="background:var(--paper)"><div class="wrap quote reveal"><div class="k" style="justify-content:center">Our promise</div><blockquote>“Your address is more than a piece of land. It is the sum of your toil, your pride, and a mirror of your destiny. Let us realign the coordinates, protect your peace, and make your home your greatest blessing.”</blockquote><cite>Ravi &amp; Vinayak Chaudhary · VARA Vastu</cite></div></section>
 
 <section id="faq"><div class="wrap" style="max-width:880px">
  <div class="sh reveal"><div class="k">Questions</div><h2>Frequently <em>asked</em></h2></div>
@@ -217,6 +259,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
  <details><summary>Why does the exact degree of north matter?</summary><p>Each zone spans only 22.5°, and each entrance position only 11.25°. A few degrees can move a room or a door into a different zone, which is why VARA measures orientation precisely and checks every finding against the margin of error.</p></details>
  <details><summary>Can the consultation be done remotely?</summary><p>Yes. A floor plan and a compass reading taken at the main door are enough for most homes. Site visits are available across the UAE.</p></details>
  <details><summary>Do you study villas and townhouses floor by floor?</summary><p>Yes. Each floor is mapped on its own and then read together, including the staircase, the garden and the plot.</p></details>
+ <details><summary>Who will consult on my property?</summary><p>VARA is a father-and-son practice. Ravi Chaudhary brings more than 30 years of field experience across commercial, industrial and hospitality spaces; Vinayak Chaudhary, a certified Vastu specialist, leads residential consultations for apartments, townhouses and villas.</p></details>
  <details><summary>When is the best time to consult?</summary><p>Before buying or signing a lease, when you can still compare options. For a home you already live in, any time: remedies are designed for the space as it is.</p></details>
 </div></section>
 
@@ -268,7 +311,7 @@ $('#yr').textContent=new Date().getFullYear();
 /* contact */
 const wa=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello VARA Vastu, I would like to book a consultation.')}`,ig=`https://instagram.com/${CONTACT.instagram}`,ml=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Vastu consultation enquiry')}`;
 ['#navWa','#cWa','#fWa','#fab'].forEach(s=>$(s).href=wa);['#navIg','#cIg','#fIg'].forEach(s=>$(s).href=ig);['#cMail','#fMail'].forEach(s=>$(s).href=ml);$('#mailTxt').textContent=CONTACT.email;
-$('#mq').innerHTML=Array(2).fill(['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Umm Al Quwain','Fujairah','Apartments','Townhouses','Villas','Offices'].map(t=>`<span>${t}</span><i>✦</i>`).join('')).join('');
+$('#mq').innerHTML=Array(2).fill(['30+ years of field experience','Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Umm Al Quwain','Fujairah','Apartments','Townhouses','Villas','Offices'].map(t=>`<span>${t}</span><i>✦</i>`).join('')).join('');
 const fmsg=(cls,html)=>{const m=$('#fmsg');m.className='fmsg '+cls;m.innerHTML=html};
 const bad=(id,txt)=>{const i=$('#'+id);i.setAttribute('aria-invalid','true');i.focus();fmsg('err',txt);return false};
 ['fn','fp','fe'].forEach(id=>$('#'+id).addEventListener('input',e=>e.target.removeAttribute('aria-invalid')));
