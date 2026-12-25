@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VARA Vastu · Angular Division Vastu Consultancy, UAE</title>
+<meta name="description" content="VARA Vastu analyses homes and offices across the UAE with precise angular division: true north to the degree, the 16 directional zones, the 32 entrance positions and remedies that need no demolition.">
+<meta property="og:title" content="VARA Vastu · Angular Division Vastu Consultancy">
+<meta property="og:description" content="See how a precise Vastu analysis of a UAE home is done: centre, true north, 16 zones and 32 entrance positions.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1020;--navy2:#141c33;--gold:#cda455;--gold2:#9a7330;--cream:#f4f0e8;--panel:#fffdf8;--ink:#121a2e;--mute:#5d6371;--line:#e1d9c9;--soft:#f1ebdf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Jost,Manrope,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.dark .k{color:var(--gold)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(205,164,85,.18)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+nav img{height:46px;display:block}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px}
+nav ul a{color:#d9d3c4;text-decoration:none;font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--gold)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);border:0;border-radius:999px;padding:11px 20px;font:700 14px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.cta:hover{filter:brightness(1.06)}
+.ghost{background:transparent;color:var(--gold);border:1px solid rgba(205,164,85,.55)}
+@media(max-width:860px){nav ul{display:none}}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 80% -10%,#1d2850 0,transparent 60%),var(--navy);color:#ece6d8;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:84px}
+.hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:300;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#b9b4a8;font-size:17px;max-width:560px;margin:0 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;max-width:500px;justify-self:center;display:block}
+.stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.stats b{display:block;font:300 34px Jost,sans-serif;color:var(--gold)}
+.stats span{font-size:13px;color:#9ba1b0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}.hero svg{max-width:380px}}
+section{padding:88px 0}
+.sh{max-width:720px;margin-bottom:40px}.sh h2{font-size:clamp(30px,3.6vw,44px);margin:10px 0 14px}.sh p{color:var(--mute);font-size:16px;margin:0}
+.dark{background:var(--navy);color:#ece6d8}.dark .sh p{color:#a8a597}
+/* method demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+@media(max-width:960px){.demo{grid-template-columns:1fr}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;position:relative}
+.stage svg{width:100%;display:block;touch-action:none;user-select:none}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
+.steps button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 6px;font:600 12px Manrope,sans-serif;color:var(--mute);cursor:pointer;line-height:1.3}
+.steps button b{display:block;font:400 20px Jost,sans-serif;color:var(--ink)}
+.steps button[aria-current=true]{border-color:var(--gold);background:#fbf3e2;color:var(--ink);box-shadow:0 0 0 2px rgba(205,164,85,.25)}
+@media(max-width:560px){.steps{grid-template-columns:repeat(3,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h3{font-size:26px;margin:6px 0 10px}
+.panel p{color:var(--mute);margin:0 0 14px}
+.ctrl{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ctrl label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--gold2)}
+.pill{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
+.readout{font-size:14px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
+.readout b{color:var(--gold2)}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font:600 13px Manrope,sans-serif;cursor:pointer}
+.mini button[aria-pressed=true]{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.hintbar{font-size:12.5px;color:var(--mute);text-align:center;margin-top:8px}
+/* elements */
+.el{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+@media(max-width:900px){.el{grid-template-columns:1fr}}
+.el svg{width:100%;max-width:440px;display:block;margin:0 auto}
+.elist{display:grid;gap:10px}
+.elist button{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(205,164,85,.18);border-radius:16px;padding:14px 16px;color:#ece6d8;cursor:pointer;font:inherit}
+.elist button[aria-pressed=true]{border-color:var(--gold);background:rgba(205,164,85,.08)}
+.elist i{width:40px;height:40px;border-radius:50%;display:block;box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)}
+.elist b{font:400 19px Jost,sans-serif;display:block}
+.elist span{font-size:13.5px;color:#a8a597}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card .n{font:300 40px Jost,sans-serif;color:var(--gold2);line-height:1}
+.card h3{font-size:22px;margin:12px 0 8px}
+.card p{color:var(--mute);margin:0;font-size:15px}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:14.5px}
+.process{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.process{grid-template-columns:1fr 1fr}}@media(max-width:560px){.process{grid-template-columns:1fr}}
+.process div{border-top:2px solid var(--gold);padding-top:16px}
+.process div::before{counter-increment:s;content:"0" counter(s);font:300 32px Jost,sans-serif;color:var(--gold)}
+.process h3{font-size:20px;margin:6px 0 6px}.process p{margin:0;color:#a8a597;font-size:14.5px}
+/* faq */
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--gold2);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:10px 0 0}
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(30px,4vw,48px);margin:12px 0 14px;font-weight:300}
+.contact p{color:#a8a597;max-width:620px;margin:0 auto 28px}
+.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:#070b17;color:#8c8f9b;font-size:13px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:34px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top" aria-label="VARA Vastu home"><img src="assets/vara-logo-light.png" alt="VARA Vastu"></a>
+<ul><li><a href="#method">How it works</a></li><li><a href="#elements">Five elements</a></li><li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li></ul>
+<a class="cta" href="#contact">Book a consultation</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div><div class="k">Angular Division Vastu · UAE</div>
+  <h1>Your home, measured to the <em>degree</em>.</h1>
+  <p>VARA Vastu reads a home the way it actually sits on the ground: its true centre, true north, sixteen directional zones and thirty-two entrance positions. Built for UAE apartments, villas, townhouses and offices, where walls can't move but the energy of a space still can.</p>
+  <div class="row"><a class="cta" href="#method">See how an analysis works</a><a class="cta ghost" href="#contact">Talk to VARA</a></div>
+  <div class="stats"><div><b>16</b><span>directional zones of 22.5°</span></div><div><b>32</b><span>entrance positions</span></div><div><b>5</b><span>elements balanced</span></div></div>
+ </div>
+ <svg id="heroWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+</div></header>
+
+<section id="method"><div class="wrap">
+ <div class="sh reveal"><div class="k">The method</div><h2>How a VARA analysis is done</h2><p>Walk through the six stages on a sample apartment. Every VARA report follows this sequence, with each stage measured, not estimated.</p></div>
+ <div class="steps" role="tablist" aria-label="Analysis stages" id="steps"></div>
+ <div class="demo">
+  <div class="stage"><svg id="demo" viewBox="-92 -92 184 184" role="img" aria-label="Sample apartment plan used to illustrate the method"></svg><div class="hintbar" id="dhint"></div></div>
+  <div class="panel" id="dpanel" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="dark" id="elements"><div class="wrap">
+ <div class="sh reveal"><div class="k">The five elements</div><h2>Every direction carries an element</h2><p>Water, Air, Fire, Earth and Space govern the sixteen zones. Choose an element to see the zones it governs and how it connects to the others in the cycle.</p></div>
+ <div class="el"><svg id="elWheel" viewBox="-110 -110 220 220" role="img" aria-label="Sixteen zones coloured by element"></svg><div class="elist" id="elist"></div></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <div class="sh reveal"><div class="k">Services</div><h2>Consultations for every stage of a property</h2><p>Remote or on site across the UAE. Every engagement starts from the actual plan and the actual orientation of the property.</p></div>
+ <div class="grid">
+  <div class="card reveal"><div class="n">01</div><h3>Before you buy</h3><p>A layout check before you commit to an off-plan or ready property, so the decision is made with full information.</p><ul><li>Shortlist comparison</li><li>Unit and floor-plan review</li><li>Entrance and centre study</li></ul></div>
+  <div class="card reveal"><div class="n">02</div><h3>Home harmony</h3><p>For the home you live in today, owned or rented. Remedies are placement, colour and material based, with no breaking of walls.</p><ul><li>Room-by-room guidance</li><li>Element balancing</li><li>Tenant-friendly remedies</li></ul></div>
+  <div class="card reveal"><div class="n">03</div><h3>Villas &amp; townhouses</h3><p>Multi-level homes, plots and gardens, including staircases, open areas and the plot itself.</p><ul><li>Plot and footprint study</li><li>Floor-by-floor zoning</li><li>Landscape placement</li></ul></div>
+  <div class="card reveal"><div class="n">04</div><h3>Offices &amp; retail</h3><p>Workspaces, clinics and shops: seating, cash and storage, reception and the client's path through the space.</p><ul><li>Seating and desk direction</li><li>Reception and entrance</li><li>Fit-out guidance</li></ul></div>
+ </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+ <div class="sh reveal"><div class="k">The engagement</div><h2>From floor plan to a home that feels right</h2></div>
+ <div class="process reveal">
+  <div><h3>Share the plan</h3><p>Send the developer's floor plan or a sketch, with the building's location.</p></div>
+  <div><h3>Fix true north</h3><p>The plan is aligned to true north from a compass reading or the site, to the degree.</p></div>
+  <div><h3>Analyse</h3><p>Centre, sixteen zones, entrance position and the element balance of every space.</p></div>
+  <div><h3>Guide &amp; remedy</h3><p>A written report and a walkthrough of practical, non-structural remedies.</p></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:860px">
+ <div class="sh reveal"><div class="k">Questions</div><h2>Frequently asked</h2></div>
+ <details><summary>Does Vastu work for apartments and rented homes?</summary><p>Yes. Most UAE homes are apartments, and many are rented. VARA's remedies are designed for spaces that cannot be rebuilt: placement, colour, material and use of each zone.</p></details>
+ <details><summary>Will I have to break walls or renovate?</summary><p>No. The approach is non-structural. Where a layout has a limitation, it is balanced through the elements rather than demolition.</p></details>
+ <details><summary>Why does the exact degree of north matter?</summary><p>Each zone spans only 22.5°, and each entrance position only 11.25°. A few degrees can move a room or a door into a different zone, which is why VARA measures orientation precisely and checks every finding against the margin of error.</p></details>
+ <details><summary>Can the consultation be done remotely?</summary><p>Yes. A floor plan and a compass reading taken at the main door are enough for most homes. Site visits are available across the UAE.</p></details>
+ <details><summary>Is this the same as Feng Shui?</summary><p>Both study how a space is arranged, but Vastu Shastra is the Indian architectural tradition built on directions, the five elements and the centre of the space. VARA applies it through precise angular division.</p></details>
+ <details><summary>Should I check a property before buying it?</summary><p>That is the best moment. Once the plan is signed, only remedies are possible; before, you can compare options and choose the strongest layout.</p></details>
+</div></section>
+
+<section class="dark contact" id="contact"><div class="wrap">
+ <img src="assets/vara-mark-light.png" alt="" style="width:74px">
+ <h2>Begin with your floor plan</h2>
+ <p>Share your plan and the building's location to start a consultation. Every analysis is private and confidential.</p>
+ <div class="row" id="contactRow"></div>
+</div></section>
+
+<footer><div class="wrap"><img src="assets/vara-logo-light.png" alt="VARA Vastu"><div>© <span id="yr"></span> VARA Vastu · Angular Division Vastu Consultancy · United Arab Emirates</div><div style="max-width:420px">Vastu guidance is advisory and complements, but does not replace, structural, legal and financial advice.</div></div></footer>
+
+<script>
+/* ===== Contact details: fill in and every button appears automatically ===== */
+const CONTACT={
+  whatsapp:'',   // international format, digits only, e.g. '9715XXXXXXXX'
+  instagram:'',  // handle without @
+  google:'',     // full Google Maps / Business profile link
+  email:''       // e.g. 'hello@example.com'
+};
+</script>
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const Z=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const ZN=['North','North-North-East','North-East','East-North-East','East','East-South-East','South-East','South-South-East','South','South-South-West','South-West','West-South-West','West','West-North-West','North-West','North-North-West'];
+const ZEL=['water','water','water','air','air','air','fire','fire','fire','earth','earth','space','space','space','space','water'];
+const EL={water:{n:'Water',c:'#2c3aa0',d:'Flow, clarity and new beginnings.'},air:{n:'Air',c:'#6f9330',d:'Movement, growth and connection.'},fire:{n:'Fire',c:'#dc2a2f',d:'Energy, warmth and transformation.'},earth:{n:'Earth',c:'#c3972a',d:'Stability, grounding and support.'},space:{n:'Space',c:'#7c6d66',d:'Openness, expansion and balance.'}};
+const ORDER=['water','air','fire','earth','space'];
+const rad=d=>d*Math.PI/180,norm=a=>((a%360)+360)%360,P=(r,a)=>[r*Math.sin(rad(a)),-r*Math.cos(rad(a))];
+const wedge=(r0,r1,a0,a1)=>{const[x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0),l=a1-a0>180?1:0;return r0?`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`:`M0 0L${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}Z`};
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- hero wheel ---------- */
+{const s=$('#heroWheel'),g=el('g',{},s);
+ for(let i=0;i<16;i++){el('path',{d:wedge(34,96,i*22.5-11.25,i*22.5+11.25),fill:EL[ZEL[i]].c,'fill-opacity':.55,stroke:'#0b1020','stroke-width':1.2},g)}
+ for(let i=0;i<32;i++){const a=45+i*11.25,[x0,y0]=P(98,a),[x1,y1]=P(i%8===0?108:103,a);el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:'#cda455','stroke-width':i%8===0?1.4:.7},s)}
+ el('circle',{r:98,fill:'none',stroke:'#cda455','stroke-width':.8},s);el('circle',{r:34,fill:'#0b1020',stroke:'#cda455','stroke-width':.8},s);
+ for(let i=0;i<16;i++){const[x,y]=P(66,i*22.5),t=el('text',{x,y:y+3,'text-anchor':'middle','font-size':i%4?7:9,'font-family':'Manrope, system-ui, sans-serif','font-weight':700,fill:'#fff'},g);t.textContent=Z[i]}
+ const im=el('image',{href:'assets/vara-mark-light.png',x:-24,y:-24,width:48,height:48},s);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let a=0;(function spin(){a=(a+.04)%360;g.setAttribute('transform',`rotate(${a})`);requestAnimationFrame(spin)})()}}
+
+/* ---------- demo plan (a generic sample apartment, plan units) ---------- */
+const OUT=[[0,0],[70,0],[70,10],[90,10],[90,75],[60,75],[60,90],[10,90],[10,75],[0,75]];
+const MAIN=[[0,0],[70,0],[70,10],[90,10],[90,75],[0,75]];
+const ROOMS=[
+ {n:'Bedroom 1',r:[0,0,35,30],c:'#b07d4f'},{n:'Bath 1',r:[35,0,15,15],c:'#2f6fa3'},{n:'Bath 2',r:[35,15,15,15],c:'#4a8cc4'},
+ {n:'Kitchen',r:[50,0,20,30],c:'#c0392b'},{n:'Foyer',r:[70,10,20,20],c:'#a39b8b'},{n:'Passage',r:[60,30,30,15],c:'#cfc6b5'},
+ {n:'Living & Dining',r:[0,30,60,45],c:'#4f9a3e'},{n:'Bedroom 2',r:[60,45,30,30],c:'#c99a6b'},{n:'Balcony',r:[10,75,50,15],c:'#3f9fb5'}];
+const DOOR={x:90,y:20,ix:80,iy:20};
+const SAMPLE_NORTH=32;
+// centroid of the main footprint (balcony excluded) by sampling
+let CX=0,CY=0;{let n=0;const inside=(x,y,pg)=>{let c=false;for(let i=0,j=pg.length-1;i<pg.length;j=i++){const[xi,yi]=pg[i],[xj,yj]=pg[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+ for(let x=.25;x<90;x+=.5)for(let y=.25;y<90;y+=.5)if(inside(x,y,MAIN)){CX+=x;CY+=y;n++}CX/=n;CY/=n}
+const brg=(x,y,north)=>norm(Math.atan2(x-CX,-(y-CY))*180/Math.PI-north);
+const zoneOf=b=>Math.floor(((b+11.25)%360)/22.5);
+const padaOf=b=>{const i=Math.floor(norm(b-45)/11.25),side=['E','S','W','N'][Math.floor(i/8)];return side+(i%8+1)};
+function coverage(room,north){const[x0,y0,w,h]=room.r,cnt=new Array(16).fill(0);let n=0;for(let x=x0+.5;x<x0+w;x+=1)for(let y=y0+.5;y<y0+h;y+=1){cnt[zoneOf(brg(x,y,north))]++;n++}return cnt.map((v,i)=>({i,p:v/n})).filter(o=>o.p>.03).sort((a,b)=>b.p-a.p)}
+
+const S={step:0,north:0,sel:6,anim:null};
+const STEPS=[
+ {t:'Plan',h:'Start from the real plan',p:'Every analysis begins with the actual floor plan: the developer\u2019s drawing or a measured sketch. Each space is identified and its true shape is kept, because rooms are rarely perfect boxes.',hint:'Tap a room to select it.'},
+ {t:'Centre',h:'Find the true centre',p:'The Brahmasthan, the energetic centre of the home, is found from the full footprint of the home. Balconies and terraces are treated separately so they do not pull the centre away from where the home actually sits.',hint:'The marker shows the centre of this footprint.'},
+ {t:'North',h:'Align to true north, to the degree',p:'The plan is turned until it sits exactly as the building does on the ground. On this sample, north on the drawing reads '+SAMPLE_NORTH+'\u00b0. Drag the plan or use the slider.',hint:'Drag the plan to rotate it, or use the slider.'},
+ {t:'Zones',h:'Divide into sixteen zones',p:'From the centre, the home is divided into sixteen zones of 22.5\u00b0 each, every one governed by an element. Each room is then measured across all the zones it touches, not just the one it mostly sits in.',hint:'Tap a room: its spread across the zones updates as you rotate.'},
+ {t:'Entrance',h:'Read the entrance position',p:'The perimeter is divided into thirty-two entrance positions of 11.25\u00b0 each, eight on every side. The main door is located precisely on this ring.',hint:'The highlighted tick is the main door\u2019s position.'},
+ {t:'Report',h:'A clear written report',p:'Everything is brought together in a confidential report for the property, followed by a walkthrough of practical, non-structural remedies.',hint:''}];
+
+const sv=$('#demo');
+function build(){sv.innerHTML='';
+ const defs=el('defs',{},sv),cp=el('clipPath',{id:'fp'},defs);el('polygon',{points:OUT.map(p=>p.join(',')).join(' ')},cp);
+ const rose=el('g',{},sv);
+ const showZones=S.step>=3,showRing=S.step>=2,showPada=S.step>=4;
+ if(showRing){el('circle',{r:84,fill:'none',stroke:'#cda455','stroke-width':.6},rose);for(let i=0;i<16;i++){const[x,y]=P(88,i*22.5),t=el('text',{x,y:y+2.4,'text-anchor':'middle','font-size':i%4?5:6.4,'font-weight':700,fill:i%4?'#5d6371':'#9a7330','font-family':'Manrope, system-ui, sans-serif'},rose);t.textContent=Z[i]}
+  el('path',{d:wedge(0,84,-4,4),fill:'#cda455','fill-opacity':.18},rose);el('path',{d:'M0 -84 L-3.2 -76 L3.2 -76Z',fill:'#c23b33'},rose)}
+ if(showPada){for(let i=0;i<32;i++){const a=45+i*11.25,[x0,y0]=P(78,a),[x1,y1]=P(84,a);el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:'#9a7330','stroke-width':i%8===0?.9:.4},rose);
+   const[lx,ly]=P(81,a+5.625),code=['E','S','W','N'][Math.floor(i/8)]+(i%8+1),t=el('text',{x:lx,y:ly+1.2,'text-anchor':'middle','font-size':3,'font-weight':700,fill:'#5d6371','font-family':'Manrope, system-ui, sans-serif'},rose);t.textContent=code}
+  const b=brg(DOOR.x,DOOR.y,S.north),i=Math.floor(norm(b-45)/11.25);el('path',{d:wedge(76,86,45+i*11.25,45+(i+1)*11.25),fill:'#d6338c','fill-opacity':.5},rose)}
+ const pg=el('g',{transform:`rotate(${-S.north}) translate(${-CX} ${-CY})`,id:'pg'},sv);
+ el('polygon',{points:OUT.map(p=>p.join(',')).join(' '),fill:'#fbf8f1',stroke:'none'},pg);
+ ROOMS.forEach((r,k)=>{const[x,y,w,h]=r.r,g=el('g',{style:'cursor:pointer'},pg);el('rect',{x,y,width:w,height:h,fill:r.c,'fill-opacity':S.step>=3?(k===S.sel?.55:.18):(k===S.sel?.5:.28),stroke:'#2a2f3d','stroke-width':.5},g);g.addEventListener('click',e=>{e.stopPropagation();S.sel=k;render()})});
+ if(showZones){const zg=el('g',{'clip-path':'url(#fp)'},pg),zz=el('g',{transform:`translate(${CX} ${CY}) rotate(${S.north})`},zg);for(let i=0;i<16;i++)el('path',{d:wedge(0,140,i*22.5-11.25,i*22.5+11.25),fill:EL[ZEL[i]].c,'fill-opacity':.2,stroke:'#fff','stroke-width':.5,'pointer-events':'none'},zz)}
+ el('polygon',{points:OUT.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#121a2e','stroke-width':1.6,'stroke-linejoin':'round'},pg);
+ ROOMS.forEach((r,k)=>{const[x,y,w,h]=r.r,t=el('text',{x:0,y:0,'text-anchor':'middle','font-size':w<20?3.4:4.2,'font-weight':k===S.sel?800:600,fill:'#121a2e','font-family':'Manrope, system-ui, sans-serif','pointer-events':'none',transform:`translate(${x+w/2} ${y+h/2+1.4}) rotate(${S.north})`},pg);t.textContent=r.n});
+ // door
+ el('line',{x1:DOOR.x+6,y1:DOOR.y,x2:DOOR.ix,y2:DOOR.iy,stroke:'#d6338c','stroke-width':1.6,'stroke-linecap':'round'},pg);el('path',{d:`M${DOOR.ix-1} ${DOOR.iy} l4 -2.6 l0 5.2Z`,fill:'#d6338c'},pg);
+ if(S.step>=1){const c=el('g',{transform:`translate(${CX} ${CY})`},pg);el('circle',{r:3.2,fill:'#fff',stroke:'#121a2e','stroke-width':.8},c);el('path',{d:'M-2 0H2M0 -2V2',stroke:'#121a2e','stroke-width':.7},c)}
+ if(S.step===5){const ov=el('g',{},sv);el('rect',{x:-60,y:-34,width:120,height:68,rx:6,fill:'#0b1020','fill-opacity':.9},ov);
+  const lines=['Zone spread of every room','Centre & footprint study','Entrance position','Element balance','Practical remedies'];lines.forEach((l,i)=>{const t=el('text',{x:-48,y:-16+i*10,'font-size':5,'font-family':'Manrope, system-ui, sans-serif','font-weight':600,fill:'#ece6d8'},ov);t.textContent='\u2713  '+l});
+  const t=el('text',{x:0,y:-24,'text-anchor':'middle','font-size':4.2,'font-family':'Manrope, system-ui, sans-serif','font-weight':700,fill:'#cda455','letter-spacing':'.6'},ov);t.textContent='YOUR VARA REPORT INCLUDES'}}
+function panel(){const st=STEPS[S.step],r=ROOMS[S.sel];let h=`<div class="k">Stage ${S.step+1} of 6</div><h3>${st.h}</h3><p>${st.p}</p>`;
+ if(S.step>=2&&S.step<5)h+=`<div class="ctrl"><label for="nr">Rotation: <span id="nv">${Math.round(S.north)}\u00b0</span></label><input type="range" id="nr" min="0" max="359" value="${Math.round(S.north)}"><div class="mini"><button id="auto">Align to ${SAMPLE_NORTH}\u00b0</button><button id="m1">\u22121\u00b0</button><button id="p1">+1\u00b0</button></div></div>`;
+ if(S.step===3)h+=`<div class="readout" id="ro"></div>`;
+ if(S.step===4){const b=brg(DOOR.x,DOOR.y,S.north);h+=`<div class="readout" id="ro">Main door bearing <b>${Math.round(b)}\u00b0</b> \u00b7 zone <b>${Z[zoneOf(b)]}</b> \u00b7 entrance position <b>${padaOf(b)}</b></div>`}
+ if(S.step===0||S.step===1)h+=`<div><span class="pill">${ROOMS.length} spaces</span><span class="pill">Selected: ${r.n}</span>${S.step===1?'<span class="pill">Balcony excluded from centre</span>':''}</div>`;
+ if(S.step===5)h+=`<a class="cta" href="#contact" style="margin-top:6px">Request your analysis</a>`;
+ h+=`<div class="mini" style="margin-top:18px">${S.step>0?'<button id="prev">\u2190 Back</button>':''}${S.step<5?'<button id="next" aria-pressed="true">Next stage \u2192</button>':''}</div>`;
+ $('#dpanel').innerHTML=h;$('#dhint').textContent=st.hint;
+ const nr=$('#nr');if(nr){nr.oninput=e=>{setN(+e.target.value)};$('#auto').onclick=()=>animTo(SAMPLE_NORTH);$('#m1').onclick=()=>setN(S.north-1);$('#p1').onclick=()=>setN(S.north+1)}
+ if($('#prev'))$('#prev').onclick=()=>go(S.step-1);if($('#next'))$('#next').onclick=()=>go(S.step+1);readout()}
+function readout(){if(S.step===3){const r=ROOMS[S.sel],cv=coverage(r,S.north);$('#ro').innerHTML=`<b>${r.n}</b> spreads across: ${cv.slice(0,4).map(o=>`${Z[o.i]} ${Math.round(o.p*100)}%`).join(' \u00b7 ')}<br><span style="color:var(--mute);font-size:12.5px">Rotate a few degrees and watch the spread shift; this is why orientation is measured precisely.</span>`}
+ if(S.step===4){const b=brg(DOOR.x,DOOR.y,S.north);$('#ro').innerHTML=`Main door bearing <b>${Math.round(b)}\u00b0</b> \u00b7 zone <b>${Z[zoneOf(b)]}</b> \u00b7 entrance position <b>${padaOf(b)}</b>`}}
+function setN(v){S.north=norm(Math.round(v));build();const nv=$('#nv'),nr=$('#nr');if(nv)nv.textContent=Math.round(S.north)+'\u00b0';if(nr)nr.value=Math.round(S.north);readout()}
+function animTo(t){cancelAnimationFrame(S.anim);const s=S.north,d=((t-s+540)%360)-180,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);S.north=norm(s+d*e);build();const nv=$('#nv'),nr=$('#nr');if(nv)nv.textContent=Math.round(S.north)+'\u00b0';if(nr)nr.value=Math.round(S.north);readout();if(k<1)S.anim=requestAnimationFrame(f);else setN(t)})(t0)}
+function go(n){S.step=Math.max(0,Math.min(5,n));if(S.step===4&&S.north!==SAMPLE_NORTH)setTimeout(()=>animTo(SAMPLE_NORTH),50);render()}
+function render(){document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-current',i===S.step));build();panel()}
+$('#steps').innerHTML=STEPS.map((s,i)=>`<button role="tab" aria-current="${i===0}"><b>${i+1}</b>${s.t}</button>`).join('');
+document.querySelectorAll('#steps button').forEach((b,i)=>b.onclick=()=>go(i));
+// drag to rotate
+let drag=null;const ang=e=>{const r=sv.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI};
+sv.addEventListener('pointerdown',e=>{if(S.step<2||S.step>4)return;drag={a:ang(e),n:S.north};sv.setPointerCapture(e.pointerId)});
+sv.addEventListener('pointermove',e=>{if(!drag)return;const d=ang(e)-drag.a;if(Math.abs(d)>.5)drag.moved=1;setN(drag.n-d)});
+sv.addEventListener('pointerup',()=>{drag=null});
+render();
+
+/* ---------- elements wheel ---------- */
+{const s=$('#elWheel'),paths=[];let act=null;
+ for(let i=0;i<16;i++){paths.push(el('path',{d:wedge(30,92,i*22.5-11.25,i*22.5+11.25),fill:EL[ZEL[i]].c,'fill-opacity':.75,stroke:'#0b1020','stroke-width':1.4,style:'transition:fill-opacity .3s'},s));const[x,y]=P(61,i*22.5),t=el('text',{x,y:y+3,'text-anchor':'middle','font-size':i%4?7:9,'font-weight':700,fill:'#fff','font-family':'Manrope, system-ui, sans-serif','pointer-events':'none'},s);t.textContent=Z[i]}
+ el('circle',{r:96,fill:'none',stroke:'#cda455','stroke-width':.8},s);const mid=el('text',{x:0,y:4,'text-anchor':'middle','font-size':10,'font-family':'Jost, system-ui, sans-serif',fill:'#cda455'},s);mid.textContent='Five elements';
+ const list=$('#elist');list.innerHTML=ORDER.map(k=>{const zs=Z.filter((z,i)=>ZEL[i]===k),nx=ORDER[(ORDER.indexOf(k)+1)%5];return`<button data-k="${k}" aria-pressed="false"><i style="background:${EL[k].c}"></i><span><b>${EL[k].n}</b>${EL[k].d} Governs ${zs.join(', ')}. Nourishes ${EL[nx].n}.</span></button>`}).join('');
+ list.querySelectorAll('button').forEach(b=>b.onclick=()=>{act=act===b.dataset.k?null:b.dataset.k;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===act));paths.forEach((p,i)=>p.setAttribute('fill-opacity',!act||ZEL[i]===act?.8:.12));mid.textContent=act?EL[act].n:'Five elements'})}
+
+/* ---------- contact ---------- */
+{const row=$('#contactRow'),b=[];const C=CONTACT;
+ if(C.whatsapp)b.push(`<a class="cta" href="https://wa.me/${C.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent('Hello VARA Vastu, I would like a consultation.')}" target="_blank" rel="noopener">WhatsApp VARA</a>`);
+ if(C.instagram)b.push(`<a class="cta ghost" href="https://instagram.com/${C.instagram.replace('@','')}" target="_blank" rel="noopener">Instagram</a>`);
+ if(C.google)b.push(`<a class="cta ghost" href="${C.google}" target="_blank" rel="noopener">Google reviews</a>`);
+ if(C.email)b.push(`<a class="cta ghost" href="mailto:${C.email}">Email</a>`);
+ row.innerHTML=b.join('')||'<span style="color:#a8a597">Find VARA Vastu on Instagram and Google.</span>'}
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
