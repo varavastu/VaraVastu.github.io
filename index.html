@@ -77,25 +77,6 @@ section{padding:96px 0}
 .notes li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
 .notes li::before{content:counter(n,decimal-leading-zero);font:500 20px var(--serif);color:var(--gold2)}
 .notes li b{display:block}
-.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
-@media(max-width:960px){.demo{grid-template-columns:1fr}}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:14px;position:relative}
-.stage svg{width:100%;display:block;touch-action:none;user-select:none}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
-.steps button{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 6px;font:600 12px Manrope,sans-serif;color:var(--mute);cursor:pointer;line-height:1.3}
-.steps button b{display:block;font:500 24px var(--serif);color:var(--ink)}
-.steps button[aria-current=true]{border-color:var(--gold);background:#fbf3e2;color:var(--ink);box-shadow:0 0 0 2px rgba(205,164,85,.25)}
-@media(max-width:560px){.steps{grid-template-columns:repeat(3,1fr)}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}
-.panel h3{font-size:32px;margin:10px 0 10px}.panel p{color:var(--mute);margin:0 0 14px}
-.ctrl{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.ctrl label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
-input[type=range]{width:100%;accent-color:var(--gold2)}
-.pill{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
-.readout{font-size:14px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}.readout b{color:var(--gold2)}
-.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.mini button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font:600 13px Manrope,sans-serif;cursor:pointer}
-.mini button[aria-pressed=true]{background:var(--navy);color:var(--gold);border-color:var(--navy)}
-.hintbar{font-size:12.5px;color:var(--mute);text-align:center;margin-top:8px}
 .pages{position:relative;height:640px;margin-top:10px}
 .pg{position:absolute;top:0;width:330px;aspect-ratio:1/1.414;background:#fff;color:#121a2e;border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.2);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1);font-size:8.5px;line-height:1.45}
 .pg:hover{transform:translateY(-14px) rotate(0)!important;z-index:9}
@@ -152,6 +133,7 @@ form.enq h3{font-size:32px;margin:0 0 4px}form.enq>p{color:var(--mute);margin:0 
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.fg{grid-template-columns:1fr}}
 .f label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px;color:#3a4152}
 .f input,.f select,.f textarea{width:100%;font:15px Manrope,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.f [aria-invalid=true]{border-color:#c23b33;background:#fff6f5}
 .f input:focus,.f select:focus,.f textarea:focus{outline:2px solid rgba(205,164,85,.55);border-color:var(--gold)}
 .full{grid-column:1/-1}
 .fmsg{margin-top:12px;font-size:14px;min-height:20px}.fmsg a{color:var(--gold2);font-weight:700}
@@ -173,7 +155,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
 </svg>
 
 <nav><div class="wrap"><a class="brand" href="#top" aria-label="VARA Vastu home"><img src="assets/vara-logo-light.png" alt="VARA Vastu"></a>
-<ul><li><a href="#studies">Sample studies</a></li><li><a href="#method">Method</a></li><li><a href="#report">The report</a></li><li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li></ul>
+<ul><li><a href="#studies">Sample studies</a></li><li><a href="#report">The report</a></li><li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li></ul>
 <div class="navr"><a class="ico" id="navWa" aria-label="WhatsApp VARA Vastu" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a><a class="ico" id="navIg" aria-label="VARA Vastu on Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a><a class="cta" href="#contact">Book a consultation</a></div></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -199,14 +181,6 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
  </div>
 </div></section>
 
-<section id="method" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
- <div class="sh reveal"><div class="k">Try the method</div><h2>Six stages, <em>measured</em></h2><p>Walk through each stage on a sample apartment. Turn it to north yourself and watch how a few degrees change which zones each room touches.</p></div>
- <div class="steps" role="tablist" aria-label="Analysis stages" id="steps"></div>
- <div class="demo">
-  <div class="stage"><svg id="demo" viewBox="-92 -92 184 184" role="img" aria-label="Sample apartment plan used to illustrate the method"></svg><div class="hintbar" id="dhint"></div></div>
-  <div class="panel" id="dpanel" aria-live="polite"></div>
- </div>
-</div></section>
 
 <section class="dark" id="report"><div class="wrap">
  <div class="sh reveal"><div class="k">The report</div><h2>Everything, written <em>down</em></h2><p>Each consultation ends in a confidential report for the property: the zone map, where every room sits, the entrance position, element balance and practical remedies. Here is the shape of one, with the details withheld.</p></div>
@@ -265,7 +239,6 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
    <div class="f"><label for="fl">Emirate / community</label><input id="fl" name="location" placeholder="e.g. Dubai, JVC"></div>
    <div class="f"><label for="fc">Preferred contact</label><select id="fc" name="contact"><option>WhatsApp</option><option>Call</option><option>Email</option></select></div>
    <div class="f full"><label for="fm">Message</label><textarea id="fm" name="message" rows="4" placeholder="Tell us about the property and what you'd like to know"></textarea></div>
-   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   </div>
   <button class="cta inkbtn" style="margin-top:16px;width:100%" id="fsend">Send enquiry</button>
   <div class="fmsg" id="fmsg" role="status"></div>
@@ -296,14 +269,29 @@ $('#yr').textContent=new Date().getFullYear();
 const wa=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello VARA Vastu, I would like to book a consultation.')}`,ig=`https://instagram.com/${CONTACT.instagram}`,ml=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Vastu consultation enquiry')}`;
 ['#navWa','#cWa','#fWa','#fab'].forEach(s=>$(s).href=wa);['#navIg','#cIg','#fIg'].forEach(s=>$(s).href=ig);['#cMail','#fMail'].forEach(s=>$(s).href=ml);$('#mailTxt').textContent=CONTACT.email;
 $('#mq').innerHTML=Array(2).fill(['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Umm Al Quwain','Fujairah','Apartments','Townhouses','Villas','Offices'].map(t=>`<span>${t}</span><i>✦</i>`).join('')).join('');
-$('#enq').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#fmsg'),b=$('#fsend');
- for(const id of ['fn','fp','fe']){const i=$('#'+id);if(!i.value.trim()||(id==='fe'&&!/^\S+@\S+\.\S+$/.test(i.value))){m.className='fmsg err';m.textContent='Please fill in your name, phone and a valid email.';i.focus();return}}
- const data=Object.fromEntries(new FormData(f));if(data._honey)return;delete data._honey;
- b.disabled=true;b.textContent='Sending…';m.textContent='';
- try{const r=await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:`New consultation enquiry: ${data.name} (${data.property})`,_template:'table',_replyto:data.email})});const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'send failed');m.className='fmsg ok';m.textContent='Thank you. Your enquiry has been sent and VARA will be in touch shortly.';f.reset()}
- catch(err){m.className='fmsg err';const body=Object.entries(data).map(([k,v])=>`${k}: ${v}`).join('\n');m.innerHTML=`The form could not be sent just now. <a href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Vastu consultation enquiry')}&body=${encodeURIComponent(body)}">Send it by email</a> or <a href="${wa}" target="_blank" rel="noopener">message on WhatsApp</a>.`}
- b.disabled=false;b.textContent='Send enquiry'});
+const fmsg=(cls,html)=>{const m=$('#fmsg');m.className='fmsg '+cls;m.innerHTML=html};
+const bad=(id,txt)=>{const i=$('#'+id);i.setAttribute('aria-invalid','true');i.focus();fmsg('err',txt);return false};
+['fn','fp','fe'].forEach(id=>$('#'+id).addEventListener('input',e=>e.target.removeAttribute('aria-invalid')));
+function check(){const n=$('#fn').value.trim(),ph=$('#fp').value.trim(),em=$('#fe').value.trim(),dg=ph.replace(/\D/g,'');
+ if(n.length<2)return bad('fn','Please enter your name.');
+ if(!ph)return bad('fp','Please enter your phone or WhatsApp number.');
+ if(/[^\d\s+()\-.]/.test(ph))return bad('fp','The phone number can contain only digits, spaces, + ( ) and -.');
+ if(dg.length<7||dg.length>15)return bad('fp',`That phone number has ${dg.length} digit${dg.length===1?'':'s'}. Please enter the full number with country code, e.g. +971 50 123 4567.`);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return bad('fe','Please enter a valid email address, e.g. name@gmail.com.');
+ return true}
+const fallback=(data,why)=>{const body=Object.entries(data).map(([k,v])=>`${k}: ${v}`).join('\n');fmsg('err',`${why} <a href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Vastu consultation enquiry')}&body=${encodeURIComponent(body)}">Send it by email</a> or <a href="https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello VARA Vastu, I would like to book a consultation.\n\n'+body)}" target="_blank" rel="noopener">send it on WhatsApp</a> instead.`)};
+$('#enq').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=$('#fsend');if(b.disabled||!check())return;
+ const data=Object.fromEntries(new FormData(f));data.phone=data.phone.trim();data.email=data.email.trim();
+ if(!/^https?:$/.test(location.protocol)){fallback(data,'The form only sends from the live website (varavastu.github.io), not from a saved copy of the page.');return}
+ b.disabled=true;b.textContent='Sending…';fmsg('','');
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({Name:data.name,Phone:data.phone,Email:data.email,Property:data.property,Stage:data.stage,Location:data.location||'-','Preferred contact':data.contact,Message:data.message||'-',_subject:`New consultation enquiry: ${data.name} (${data.property})`,_template:'table',_replyto:data.email,_url:location.href})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false||j.success==='false'){console.warn('FormSubmit response',r.status,j);throw new Error(j.message||('HTTP '+r.status))}
+  fmsg('ok','Thank you. Your enquiry has been sent and VARA will be in touch shortly.');f.reset()}
+ catch(err){console.warn('Enquiry not sent:',err);fallback(data,err.name==='AbortError'?'The form is taking too long to send.':`The form could not be sent (${String(err.message).replace(/[<>&]/g,'')}).`)}
+ finally{clearTimeout(tm);b.disabled=false;b.textContent='Send enquiry'}});
+
 
 /* sample plans (1 unit ≈ 0.25 m) */
 const TH_G={key:'thg',title:'Townhouse · Ground floor',desc:'A four-bedroom townhouse with garden to the rear and parking at the front. The ground floor holds living, dining, kitchen, a guest suite and the staircase.',sub:'SAMPLE TOWNHOUSE · GROUND FLOOR',area:'Built-up area: 3,040 sq ft',north:186,
@@ -411,51 +399,6 @@ $('#mPencil').onclick=()=>{ST.mode='pencil';study()};$('#mDigital').onclick=()=>
   `<div class="pg" style="left:48%;top:10px;transform:rotate(2.5deg)">${ph('Room mapping')}<div class="pb"><h4>Where every room sits</h4><table><thead><tr><th>Room</th><th>Zones</th><th>Element</th><th>Guidance</th></tr></thead><tbody>${rows}</tbody></table><h4 style="margin-top:12px">Entrance</h4><span class="blur" style="width:94%"></span><span class="blur" style="width:80%"></span><span class="blur" style="width:86%"></span></div><div class="wm">SAMPLE</div></div>`,
   `<div class="pg" style="left:72%;top:50px;transform:rotate(6deg)">${ph('Remedies')}<div class="pb"><h4>Practical, non-structural</h4>${['water','fire','earth','air','space'].map(k=>`<div style="display:grid;grid-template-columns:16px 1fr;gap:8px;margin:9px 0;align-items:start"><span class="dot" style="background:${EL[k].c};width:14px;height:14px"></span><div><b>${EL[k].n} balance</b><span class="blur" style="width:96%"></span><span class="blur" style="width:74%"></span></div></div>`).join('')}<h4 style="margin-top:10px">Colour &amp; placement</h4><span class="blur" style="width:90%"></span><span class="blur" style="width:65%"></span></div><div class="wm">SAMPLE</div></div>`].join('');
  const m=sheetSVG(pl,'digital',{uid:'r'});m.style.cssText='width:100%;display:block;border:1px solid #eee5d3';$('#rpMap').appendChild(m)}
-
-/* method demo */
-const OUT=[[0,0],[70,0],[70,10],[90,10],[90,75],[60,75],[60,90],[10,90],[10,75],[0,75]],MAIN=[[0,0],[70,0],[70,10],[90,10],[90,75],[0,75]];
-const ROOMS=[{n:'Bedroom 1',r:[0,0,35,30],c:'#b07d4f'},{n:'Bath 1',r:[35,0,15,15],c:'#2f6fa3'},{n:'Bath 2',r:[35,15,15,15],c:'#4a8cc4'},{n:'Kitchen',r:[50,0,20,30],c:'#c0392b'},{n:'Foyer',r:[70,10,20,20],c:'#a39b8b'},{n:'Passage',r:[60,30,30,15],c:'#cfc6b5'},{n:'Living & Dining',r:[0,30,60,45],c:'#4f9a3e'},{n:'Bedroom 2',r:[60,45,30,30],c:'#c99a6b'},{n:'Balcony',r:[10,75,50,15],c:'#3f9fb5'}];
-const DOOR={x:90,y:20,ix:80,iy:20},SAMPLE_NORTH=32;
-let CX=0,CY=0;{let n=0;const inside=(x,y,pg)=>{let c=false;for(let i=0,j=pg.length-1;i<pg.length;j=i++){const[xi,yi]=pg[i],[xj,yj]=pg[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};for(let x=.25;x<90;x+=.5)for(let y=.25;y<90;y+=.5)if(inside(x,y,MAIN)){CX+=x;CY+=y;n++}CX/=n;CY/=n}
-const brg=(x,y,north)=>norm(Math.atan2(x-CX,-(y-CY))*180/Math.PI-north);
-const padaOf=b=>{const i=Math.floor(norm(b-45)/11.25);return['E','S','W','N'][Math.floor(i/8)]+(i%8+1)};
-function coverage(room,north){const[x0,y0,w,h]=room.r,cnt=new Array(16).fill(0);let n=0;for(let x=x0+.5;x<x0+w;x+=1)for(let y=y0+.5;y<y0+h;y+=1){cnt[zoneOf(brg(x,y,north))]++;n++}return cnt.map((v,i)=>({i,p:v/n})).filter(o=>o.p>.03).sort((a,b)=>b.p-a.p)}
-const S={step:0,north:0,sel:6,anim:null};
-const STEPS=[{t:'Plan',h:'Start from the real plan',p:'Every study begins with the actual floor plan: the developer\u2019s drawing or a measured sketch. Each space is identified and its true shape kept, because rooms are rarely perfect boxes.',hint:'Tap a room to select it.'},
- {t:'Centre',h:'Find the true centre',p:'The Brahmasthan, the centre of the home, is found from the full built footprint. Balconies and terraces are treated separately so they do not pull the centre away from where the home actually sits.',hint:'The marker shows the centre of this footprint.'},
- {t:'North',h:'Align to true north, to the degree',p:'The plan is turned until it sits exactly as the building does on the ground. On this sample, north on the drawing reads '+SAMPLE_NORTH+'\u00b0. Drag the plan or use the slider.',hint:'Drag the plan to rotate it, or use the slider.'},
- {t:'Zones',h:'Divide into sixteen zones',p:'From the centre, the home is divided into sixteen zones of 22.5\u00b0, each governed by an element. Every room is measured across all the zones it touches, not just the one it mostly sits in.',hint:'Tap a room: its spread across the zones updates as you rotate.'},
- {t:'Entrance',h:'Read the entrance position',p:'The perimeter is divided into thirty-two entrance positions of 11.25\u00b0, eight on every side. The main door is located precisely on this ring.',hint:'The highlighted segment is the main door\u2019s position.'},
- {t:'Report',h:'A clear written report',p:'Everything is brought together in a confidential report for the property, followed by a walkthrough of practical, non-structural remedies.',hint:''}];
-const sv=$('#demo');
-function build(){sv.innerHTML='';const defs=el('defs',{},sv),cp=el('clipPath',{id:'demofp'},defs);el('polygon',{points:OUT.map(p=>p.join(',')).join(' ')},cp);const rose=el('g',{},sv);
- if(S.step>=2){el('circle',{r:84,fill:'none',stroke:'#cda455','stroke-width':.6},rose);for(let i=0;i<16;i++){const[x,y]=P(88,i*22.5),t=el('text',{x,y:y+2.4,'text-anchor':'middle','font-size':i%4?5:6.4,'font-weight':700,fill:i%4?'#5d6371':'#9a7330','font-family':SANS},rose);t.textContent=Z[i]}el('path',{d:wedge(0,84,-4,4),fill:'#cda455','fill-opacity':.18},rose);el('path',{d:'M0 -84 L-3.2 -76 L3.2 -76Z',fill:'#c23b33'},rose)}
- if(S.step>=4){for(let i=0;i<32;i++){const a=45+i*11.25,[x0,y0]=P(78,a),[x1,y1]=P(84,a);el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:'#9a7330','stroke-width':i%8===0?.9:.4},rose);const[lx,ly]=P(81,a+5.625),t=el('text',{x:lx,y:ly+1.2,'text-anchor':'middle','font-size':3,'font-weight':700,fill:'#5d6371','font-family':SANS},rose);t.textContent=['E','S','W','N'][Math.floor(i/8)]+(i%8+1)}const b=brg(DOOR.x,DOOR.y,S.north),i=Math.floor(norm(b-45)/11.25);el('path',{d:wedge(76,86,45+i*11.25,45+(i+1)*11.25),fill:'#d6338c','fill-opacity':.5},rose)}
- const pg=el('g',{transform:`rotate(${-S.north}) translate(${-CX} ${-CY})`},sv);el('polygon',{points:OUT.map(p=>p.join(',')).join(' '),fill:'#fbf8f1'},pg);
- ROOMS.forEach((r,k)=>{const[x,y,w,h]=r.r,g=el('g',{style:'cursor:pointer'},pg);el('rect',{x,y,width:w,height:h,fill:r.c,'fill-opacity':S.step>=3?(k===S.sel?.55:.18):(k===S.sel?.5:.28),stroke:'#2a2f3d','stroke-width':.5},g);g.addEventListener('click',e=>{e.stopPropagation();S.sel=k;render()})});
- if(S.step>=3){const zg=el('g',{'clip-path':'url(#demofp)'},pg),zz=el('g',{transform:`translate(${CX} ${CY}) rotate(${S.north})`},zg);for(let i=0;i<16;i++)el('path',{d:wedge(0,140,i*22.5-11.25,i*22.5+11.25),fill:EL[ZEL[i]].c,'fill-opacity':.2,stroke:'#fff','stroke-width':.5,'pointer-events':'none'},zz)}
- el('polygon',{points:OUT.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#121a2e','stroke-width':1.6,'stroke-linejoin':'round'},pg);
- ROOMS.forEach((r,k)=>{const[x,y,w,h]=r.r,t=el('text',{'text-anchor':'middle','font-size':w<20?3.4:4.2,'font-weight':k===S.sel?800:600,fill:'#121a2e','font-family':SANS,'pointer-events':'none',transform:`translate(${x+w/2} ${y+h/2+1.4}) rotate(${S.north})`},pg);t.textContent=r.n});
- el('line',{x1:DOOR.x+6,y1:DOOR.y,x2:DOOR.ix,y2:DOOR.iy,stroke:'#d6338c','stroke-width':1.6,'stroke-linecap':'round'},pg);el('path',{d:`M${DOOR.ix-1} ${DOOR.iy} l4 -2.6 l0 5.2Z`,fill:'#d6338c'},pg);
- if(S.step>=1){const c=el('g',{transform:`translate(${CX} ${CY})`},pg);el('circle',{r:3.2,fill:'#fff',stroke:'#121a2e','stroke-width':.8},c);el('path',{d:'M-2 0H2M0 -2V2',stroke:'#121a2e','stroke-width':.7},c)}
- if(S.step===5){const ov=el('g',{},sv);el('rect',{x:-60,y:-34,width:120,height:68,rx:6,fill:'#0b1020','fill-opacity':.92},ov);['Zone spread of every room','Centre & footprint study','Entrance position','Element balance','Practical remedies'].forEach((l,i)=>{const t=el('text',{x:-48,y:-16+i*10,'font-size':5,'font-family':SANS,'font-weight':600,fill:'#ece6d8'},ov);t.textContent='\u2713  '+l});const t=el('text',{x:0,y:-24,'text-anchor':'middle','font-size':4.2,'font-family':SANS,'font-weight':700,fill:'#cda455','letter-spacing':'.6'},ov);t.textContent='YOUR VARA REPORT INCLUDES'}}
-function panel(){const st=STEPS[S.step],r=ROOMS[S.sel];let h=`<div class="k">Stage ${S.step+1} of 6</div><h3>${st.h}</h3><p>${st.p}</p>`;
- if(S.step>=2&&S.step<5)h+=`<div class="ctrl"><label for="nr">Rotation: <span id="nv">${Math.round(S.north)}\u00b0</span></label><input type="range" id="nr" min="0" max="359" value="${Math.round(S.north)}"><div class="mini"><button id="auto">Align to ${SAMPLE_NORTH}\u00b0</button><button id="m1">\u22121\u00b0</button><button id="p1">+1\u00b0</button></div></div>`;
- if(S.step===3||S.step===4)h+=`<div class="readout" id="ro"></div>`;
- if(S.step<2)h+=`<div><span class="pill">${ROOMS.length} spaces</span><span class="pill">Selected: ${r.n}</span>${S.step===1?'<span class="pill">Balcony kept aside</span>':''}</div>`;
- if(S.step===5)h+=`<a class="cta" href="#contact" style="margin-top:6px">Book a consultation</a>`;
- h+=`<div class="mini" style="margin-top:18px">${S.step>0?'<button id="prev">\u2190 Back</button>':''}${S.step<5?'<button id="next" aria-pressed="true">Next stage \u2192</button>':''}</div>`;
- $('#dpanel').innerHTML=h;$('#dhint').textContent=st.hint;const nr=$('#nr');if(nr){nr.oninput=e=>setN(+e.target.value);$('#auto').onclick=()=>animTo(SAMPLE_NORTH);$('#m1').onclick=()=>setN(S.north-1);$('#p1').onclick=()=>setN(S.north+1)}
- if($('#prev'))$('#prev').onclick=()=>go(S.step-1);if($('#next'))$('#next').onclick=()=>go(S.step+1);readout()}
-function readout(){const ro=$('#ro');if(!ro)return;if(S.step===3){const r=ROOMS[S.sel],cv=coverage(r,S.north);ro.innerHTML=`<b>${r.n}</b> spreads across: ${cv.slice(0,4).map(o=>`${Z[o.i]} ${Math.round(o.p*100)}%`).join(' \u00b7 ')}<br><span style="color:var(--mute);font-size:12.5px">Rotate a few degrees and watch the spread shift; this is why orientation is measured precisely.</span>`}if(S.step===4){const b=brg(DOOR.x,DOOR.y,S.north);ro.innerHTML=`Main door bearing <b>${Math.round(b)}\u00b0</b> \u00b7 zone <b>${Z[zoneOf(b)]}</b> \u00b7 entrance position <b>${padaOf(b)}</b>`}}
-function setN(v){S.north=norm(Math.round(v));build();const nv=$('#nv'),nr=$('#nr');if(nv)nv.textContent=Math.round(S.north)+'\u00b0';if(nr)nr.value=Math.round(S.north);readout()}
-function animTo(t){cancelAnimationFrame(S.anim);const s=S.north,d=((t-s+540)%360)-180,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);S.north=norm(s+d*e);build();const nv=$('#nv'),nr=$('#nr');if(nv)nv.textContent=Math.round(S.north)+'\u00b0';if(nr)nr.value=Math.round(S.north);readout();if(k<1)S.anim=requestAnimationFrame(f);else setN(t)})(t0)}
-function go(n){S.step=Math.max(0,Math.min(5,n));if(S.step===4&&S.north!==SAMPLE_NORTH)setTimeout(()=>animTo(SAMPLE_NORTH),50);render()}
-function render(){document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-current',i===S.step));build();panel()}
-$('#steps').innerHTML=STEPS.map((s,i)=>`<button role="tab" aria-current="${i===0}"><b>${i+1}</b>${s.t}</button>`).join('');document.querySelectorAll('#steps button').forEach((b,i)=>b.onclick=()=>go(i));
-let drag=null;const ang=e=>{const r=sv.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI};
-sv.addEventListener('pointerdown',e=>{if(S.step<2||S.step>4)return;drag={a:ang(e),n:S.north};sv.setPointerCapture(e.pointerId)});sv.addEventListener('pointermove',e=>{if(drag)setN(drag.n-(ang(e)-drag.a))});sv.addEventListener('pointerup',()=>{drag=null});
-render();
 
 /* elements wheel */
 {const s=$('#elWheel'),paths=[];let act=null;
