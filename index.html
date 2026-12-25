@@ -74,6 +74,15 @@ section{padding:96px 0}
 .fcard h3{font-size:30px;margin:16px 0 2px}.fcard .role{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}.fcard p{color:#b6b1a4;margin:12px 0 0;font-size:15px}
 .appr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){.appr{grid-template-columns:1fr 1fr}}@media(max-width:560px){.appr{grid-template-columns:1fr}}
 .appr div{border-top:1px solid var(--gold);padding-top:16px}.appr b{font:500 24px var(--serif);display:block}.appr p{color:#a8a597;margin:6px 0 0;font-size:14.5px}
+.cwide{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:linear-gradient(120deg,rgba(205,164,85,.12),rgba(255,255,255,.02))}.cwide h3{margin:6px 0 6px}.addon{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--navy);background:var(--gold);border-radius:999px;padding:3px 10px}.cgo{color:var(--gold);font-weight:700;white-space:nowrap}@media(max-width:700px){.cwide{grid-template-columns:1fr}}
+@media(max-width:560px){.rplay{top:36%;width:56px;height:56px}.rlab{left:10px;right:10px;bottom:10px;padding:9px 13px}.rlab b{font-size:17px}.rlab span{font-size:12.5px}}
+.rnd{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}@media(max-width:960px){.rnd{grid-template-columns:1fr}}
+.rposter{position:relative;display:block;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(11,16,32,.45);background:#e2d9c3}
+.rposter img{display:block;width:100%;transition:transform .6s}.rposter:hover img{transform:scale(1.03)}
+.rplay{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(11,16,32,.88);color:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(205,164,85,.22)}
+.rlab{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(11,16,32,.86);color:#ece6d8;border-radius:16px;padding:14px 18px;text-decoration:none}.rlab b{display:block;font:500 22px var(--serif)}.rlab span{font-size:13.5px;color:var(--gold)}
+.rlist{list-style:none;margin:0;padding:0}.rlist li{padding:12px 0;border-top:1px solid var(--line)}.rlist b{display:block;font:500 22px var(--serif)}.rlist span{color:var(--mute);font-size:15px}
+.rneed{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}.rneed b{display:block;font-size:14px}.rneed span{color:var(--mute);font-size:14.5px}
 .study{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center}
 @media(max-width:960px){.study{grid-template-columns:1fr}}
 .desk{background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(160deg,#ddd1ba,#c6b698);background-size:5px 5px,100% 100%;border-radius:26px;padding:36px 30px;position:relative;overflow:hidden}
@@ -169,7 +178,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
 </svg>
 
 <nav><div class="wrap"><a class="brand" href="#top" aria-label="VARA Vastu home"><img src="assets/vara-logo-light.png" alt="VARA Vastu"></a>
-<ul><li><a href="#story">Our story</a></li><li><a href="#studies">Sample studies</a></li><li><a href="#report">The report</a></li><li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li></ul>
+<ul><li><a href="#story">Our story</a></li><li><a href="#studies">Sample studies</a></li><li><a href="#report">The report</a></li><li><a href="#render">3D walkthrough</a></li><li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li></ul>
 <div class="navr"><a class="ico" id="navWa" aria-label="WhatsApp VARA Vastu" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a><a class="ico" id="navIg" aria-label="VARA Vastu on Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a><a class="cta" href="#contact">Book a consultation</a></div></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -234,6 +243,28 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
  <div class="el"><svg id="elWheel" viewBox="-110 -110 220 220" role="img" aria-label="Sixteen zones coloured by element"></svg><div class="elist" id="elist"></div></div>
 </div></section>
 
+<section id="render" style="background:var(--paper);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="sh reveal"><div class="k">Add-on service · 3D render</div><h2>See your home <em>before</em> it's built</h2><p>Most UAE homes are bought off plan, from a 2D drawing. We turn that drawing into a furnished 3D model you can walk through, so you can judge the real sense of space, room sizes and furniture fit long before handover.</p></div>
+ <div class="rnd">
+  <a class="rposter reveal" href="walkthrough.html" target="_blank" rel="noopener" aria-label="Open the sample 3D walkthrough">
+   <img src="assets/walkthrough-dollhouse.jpg" alt="Sample furnished apartment in 3D, seen from above" loading="lazy">
+   <span class="rplay"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+   <span class="rlab"><b>Sample 2-bedroom apartment</b><span>Open the interactive walkthrough →</span></span>
+  </a>
+  <div class="reveal">
+   <ul class="rlist">
+    <li><b>Walk inside</b><span>First-person view at eye height. Walls and furniture stop you, as they would in real life.</span></li>
+    <li><b>Dollhouse view</b><span>The whole layout from above. Rotate and zoom to see how the rooms connect.</span></li>
+    <li><b>Guided tour</b><span>A narrated walk from the front door through every room, also available as a video.</span></li>
+    <li><b>Real proportions</b><span>Built to your plan's dimensions and furnished to standard sizes, with step counts and walking clearances.</span></li>
+   </ul>
+   <div class="rneed"><b>What we need from you</b><span>A 2D floor plan, PDF or image, or an existing 3D layout, with dimensions marked. The developer's sales plan is usually enough.</span></div>
+   <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="cta inkbtn" href="walkthrough.html" target="_blank" rel="noopener">Try the sample walkthrough</a><a class="cta" href="#contact" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Request a 3D render</a></div>
+   <p class="fine" style="font-size:12.5px;color:var(--mute);margin-top:14px">Offered on its own or together with a Vastu consultation. The sample shows layout and space only, with no Vastu analysis. Works in any modern browser on phone or desktop.</p>
+  </div>
+ </div>
+</div></section>
+
 <section class="dark" id="services"><div class="wrap">
  <div class="sh reveal"><div class="k">Services</div><h2>For every stage of a <em>property</em></h2><p>Remote or on site across the UAE. Every engagement begins from the actual plan and the actual orientation of the property.</p></div>
  <div class="grid">
@@ -241,6 +272,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
   <div class="card reveal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 34V16L20 6l14 10v18z"/><path d="M14 26c3-6 9-6 12 0"/><circle cx="20" cy="20" r="2"/></svg><h3>Home harmony</h3><p>For the home you live in today, owned or rented. Remedies use placement, colour and material, never demolition.</p><ul><li>Room-by-room guidance</li><li>Element balancing</li><li>Tenant-friendly remedies</li></ul></div>
   <div class="card reveal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 34V18l10-8 10 8v16z"/><path d="M24 34V14l6-5 6 5v20"/><path d="M10 34v-7h8v7"/></svg><h3>Villas &amp; townhouses</h3><p>Multi-level homes and plots, including staircases, open areas, gardens and the plot itself.</p><ul><li>Plot and footprint study</li><li>Floor-by-floor zoning</li><li>Landscape placement</li></ul></div>
   <div class="card reveal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="8" width="28" height="26"/><path d="M6 16h28M14 8v26M26 22h4M18 22h4M18 28h4M26 28h4"/></svg><h3>Offices &amp; retail</h3><p>Workspaces, clinics and shops: seating, cash and storage, reception and the client's path through the space.</p><ul><li>Seating and desk direction</li><li>Reception and entrance</li><li>Fit-out guidance</li></ul></div>
+  <a class="card cwide reveal" href="#render" style="text-decoration:none;color:inherit"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4 35 12v16L20 36 5 28V12z"/><path d="M5 12l15 8 15-8M20 20v16"/></svg><div><span class="addon">Add-on</span><h3>3D render &amp; walkthrough</h3><p>Your 2D plan turned into a furnished 3D home you can walk through before handover: walk, dollhouse and guided tour, built to your plan's dimensions, shared as a link and video.</p></div><span class="cgo">See the sample →</span></a>
  </div>
  <div class="process reveal">
   <div><h3>Share the plan</h3><p>The developer's floor plan or a sketch, with the building's location.</p></div>
@@ -260,6 +292,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
  <details><summary>Can the consultation be done remotely?</summary><p>Yes. A floor plan and a compass reading taken at the main door are enough for most homes. Site visits are available across the UAE.</p></details>
  <details><summary>Do you study villas and townhouses floor by floor?</summary><p>Yes. Each floor is mapped on its own and then read together, including the staircase, the garden and the plot.</p></details>
  <details><summary>Who will consult on my property?</summary><p>VARA is a father-and-son practice. Ravi Chaudhary brings more than 30 years of field experience across commercial, industrial and hospitality spaces; Vinayak Chaudhary, a certified Vastu specialist, leads residential consultations for apartments, townhouses and villas.</p></details>
+ <details><summary>Can you make a 3D walkthrough of my off-plan unit?</summary><p>Yes. Send the developer's 2D floor plan, or any 2D or 3D layout with dimensions, and we build a furnished 3D model you can walk through on your phone or computer, plus a guided-tour video. It is an add-on, available with or without a Vastu consultation. <a href="walkthrough.html" target="_blank" rel="noopener">Try the sample</a>.</p></details>
  <details><summary>When is the best time to consult?</summary><p>Before buying or signing a lease, when you can still compare options. For a home you already live in, any time: remedies are designed for the space as it is.</p></details>
 </div></section>
 
@@ -277,6 +310,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
    <div class="f"><label for="fn">Name</label><input id="fn" name="name" required autocomplete="name"></div>
    <div class="f"><label for="fp">Phone / WhatsApp</label><input id="fp" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+971"></div>
    <div class="f full"><label for="fe">Email</label><input id="fe" name="email" type="email" required autocomplete="email"></div>
+   <div class="f full"><label for="fsv">Service</label><select id="fsv" name="service"><option>Vastu consultation</option><option>3D render &amp; walkthrough</option><option>Both</option></select></div>
    <div class="f"><label for="ft">Property</label><select id="ft" name="property"><option>Apartment</option><option>Townhouse</option><option>Villa</option><option>Office / retail</option><option>Plot</option></select></div>
    <div class="f"><label for="fs">Stage</label><select id="fs" name="stage"><option>Planning to buy</option><option>Planning to rent</option><option>Living there now</option><option>Fit-out / renovation</option></select></div>
    <div class="f"><label for="fl">Emirate / community</label><input id="fl" name="location" placeholder="e.g. Dubai, JVC"></div>
@@ -328,7 +362,7 @@ $('#enq').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
  if(!/^https?:$/.test(location.protocol)){fallback(data,'The form only sends from the live website (varavastu.github.io), not from a saved copy of the page.');return}
  b.disabled=true;b.textContent='Sending…';fmsg('','');
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
- try{const r=await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({Name:data.name,Phone:data.phone,Email:data.email,Property:data.property,Stage:data.stage,Location:data.location||'-','Preferred contact':data.contact,Message:data.message||'-',_subject:`New consultation enquiry: ${data.name} (${data.property})`,_template:'table',_replyto:data.email,_url:location.href})});
+ try{const r=await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({Name:data.name,Phone:data.phone,Email:data.email,Service:data.service,Property:data.property,Stage:data.stage,Location:data.location||'-','Preferred contact':data.contact,Message:data.message||'-',_subject:`New enquiry: ${data.name} · ${data.service} (${data.property})`,_template:'table',_replyto:data.email,_url:location.href})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false||j.success==='false'){console.warn('FormSubmit response',r.status,j);throw new Error(j.message||('HTTP '+r.status))}
   fmsg('ok','Thank you. Your enquiry has been sent and VARA will be in touch shortly.');f.reset()}
