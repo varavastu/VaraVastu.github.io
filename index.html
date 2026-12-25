@@ -13,9 +13,10 @@
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1020;--navy2:#121a30;--gold:#cda455;--gold2:#9a7330;--cream:#f5f1e9;--paper:#fbf9f4;--panel:#fffdf8;--ink:#121a2e;--mute:#5d6371;--line:#e3dbcb;--soft:#efe8da;--serif:'Cormorant Garamond',Georgia,serif;--hand:Caveat,'Segoe Print','Bradley Hand',cursive}
+:root{--navy:#0b1020;--navy2:#121a30;--gold:#cda455;--gold2:#9a7330;--cream:#f5f1e9;--paper:#fbf9f4;--panel:#fffdf8;--ink:#121a2e;--mute:#5d6371;--line:#e3dbcb;--soft:#efe8da;--serif:'Cormorant Garamond',Georgia,serif;--hand:VaraHand,'Segoe Print','Bradley Hand',cursive}
+@font-face{font-family:VaraHand;src:url(assets/fonts/reenie-beanie.woff2) format('woff2');font-display:block}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:0;line-height:1.08;margin:0}
@@ -48,7 +49,7 @@ nav ul a{color:#d9d3c4;text-decoration:none;font-size:14px;font-weight:500}nav u
 .sheet{background:var(--paper);border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 8px 18px rgba(0,0,0,.25);transform:rotate(-2.2deg);overflow:hidden}
 .sheet svg{display:block;width:100%}
 .sheet.b{position:absolute;inset:16px -24px -16px 24px;transform:rotate(3.5deg);z-index:-1}
-.tag{position:absolute;font-family:var(--hand);color:var(--gold);font-size:24px;transform:rotate(-6deg);white-space:nowrap}
+.tag{position:absolute;font-family:var(--hand);color:var(--gold);font-size:30px;transform:rotate(-6deg);white-space:nowrap}
 .stats{display:flex;gap:38px;margin-top:40px;flex-wrap:wrap}
 .stats b{display:block;font:500 40px var(--serif);color:var(--gold);line-height:1}
 .stats span{font-size:12.5px;color:#9ba1b0;letter-spacing:.02em}
@@ -62,6 +63,7 @@ section{padding:96px 0}
 .study{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center}
 @media(max-width:960px){.study{grid-template-columns:1fr}}
 .desk{background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(160deg,#ddd1ba,#c6b698);background-size:5px 5px,100% 100%;border-radius:26px;padding:36px 30px;position:relative;overflow:hidden}
+.pencil{position:absolute;width:46%;right:-4%;bottom:5%;transform:rotate(-28deg);filter:drop-shadow(3px 5px 4px rgba(0,0,0,.35));pointer-events:none}
 .desk .sheet{transform:rotate(-1.2deg);max-width:540px;margin:0 auto}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 18px;font:600 13.5px Manrope,sans-serif;cursor:pointer;color:var(--mute)}
@@ -189,7 +191,7 @@ footer img{height:44px}footer .soc{display:flex;gap:10px}
  <div class="sh reveal"><div class="k">From the drawing board</div><h2>How a plan is <em>studied</em></h2><p>Every consultation starts on the actual drawing. The plan is centred, turned to true north and divided into sixteen zones, first by hand and then in the digital report. The plans below are samples prepared for illustration.</p></div>
  <div class="tabs" id="stabs"></div>
  <div class="study">
-  <div class="desk"><div class="sheet" id="studySheet"></div></div>
+  <div class="desk"><div class="sheet" id="studySheet"></div><svg class="pencil" viewBox="0 0 200 14" aria-hidden="true"><defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c542"/><stop offset=".5" stop-color="#e2a91c"/><stop offset="1" stop-color="#b9850f"/></linearGradient></defs><path d="M30 1h146v12H30z" fill="url(#pb)"/><path d="M30 5h146M30 9h146" stroke="#c4920f" stroke-width=".6"/><path d="M30 1 6 7l24 6z" fill="#e8c9a0"/><path d="M12 5.5 6 7l6 1.5z" fill="#2b2b2b"/><path d="M176 0h10v14h-10z" fill="#b8b8b8"/><path d="M178 0v14M181 0v14M184 0v14" stroke="#8e8e8e" stroke-width=".7"/><path d="M186 0h10a4 4 0 0 1 0 14h-10z" fill="#e88c8c"/></svg></div>
   <div class="notes"><div class="k">Sample study</div><h3 id="sTitle"></h3><p id="sDesc"></p>
    <div class="mode" role="group" aria-label="View"><button id="mPencil" aria-pressed="true">Pencil study</button><button id="mDigital" aria-pressed="false">Digital overlay</button></div>
    <ol style="margin-top:20px" id="sSteps"></ol>
@@ -287,7 +289,7 @@ const ORDER=['water','air','fire','earth','space'];
 const rad=d=>d*Math.PI/180,norm=a=>((a%360)+360)%360,P=(r,a)=>[r*Math.sin(rad(a)),-r*Math.cos(rad(a))];
 const wedge=(r0,r1,a0,a1)=>{const[x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0),l=a1-a0>180?1:0;return r0?`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`:`M0 0L${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}Z`};
 const zoneOf=b=>Math.floor(((b+11.25)%360)/22.5);
-const SANS='Manrope, system-ui, sans-serif',HAND="Caveat, 'Segoe Print', 'Bradley Hand', cursive",SERIF="'Cormorant Garamond', Georgia, serif";
+const HANDF="VaraHand, 'Reenie Beanie', 'Segoe Print', cursive",SANS='Manrope, system-ui, sans-serif',HAND="Caveat, 'Segoe Print', 'Bradley Hand', cursive",SERIF="'Cormorant Garamond', Georgia, serif";
 $('#yr').textContent=new Date().getFullYear();
 
 /* contact */
@@ -306,13 +308,13 @@ $('#enq').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
 /* sample plans (1 unit ≈ 0.25 m) */
 const TH_G={key:'thg',title:'Townhouse · Ground floor',desc:'A four-bedroom townhouse with garden to the rear and parking at the front. The ground floor holds living, dining, kitchen, a guest suite and the staircase.',sub:'SAMPLE TOWNHOUSE · GROUND FLOOR',area:'Built-up area: 3,040 sq ft',north:186,
  rooms:[['Garden','garden',0,0,60,26],['Patio','patio',0,26,60,10],['Dining','dining',0,36,32,22],['Kitchen','kitchen',32,36,28,14],['Stairs','stairs',32,50,14,16],['Powder','bath',46,50,14,8],['Store','store',46,58,14,8],['Living','living',0,58,32,34],['Guest bedroom','bed',32,66,28,26],['Garage','garage',0,92,38,30],['Entry','porch',38,92,22,30]],
- door:[49,100,49,91],notes:[['K','Kitchen'],['Stairs','Stairs'],['L','Living'],['G.Bed','Guest bedroom'],['Entry','door']]};
+ hand:'G',mark:['Kitchen','K'],corr:[1,'WSW'],foot:'Garden – S side',door:[49,100,49,91],notes:[['K','Kitchen'],['Stairs','Stairs'],['L','Living'],['G.Bed','Guest bedroom'],['Entry','door']]};
 const TH_F={key:'thf',title:'Townhouse · First floor',desc:'The upper floor: master suite with dressing and bath to the garden side, two further bedrooms over the garage, and a family lounge around the stair.',sub:'SAMPLE TOWNHOUSE · FIRST FLOOR',area:'Built-up area: 3,040 sq ft',north:186,
  rooms:[['Garden below','void',0,0,60,26],['Balcony','patio',0,26,60,10],['Master bedroom','bed',0,36,30,30],['Dressing','dress',30,36,14,14],['Master bath','bath',44,36,16,14],['Stairs','stairs',32,50,14,16],['Laundry','store',46,50,14,16],['Family lounge','living',0,66,60,18],['Bedroom 2','bed',0,84,26,28],['Bath 2','bath',26,84,12,28],['Bedroom 3','bed',38,84,22,28]],
- door:null,notes:[['MBR','Master bedroom'],['T','Master bath'],['T','Bath 2'],['B2','Bedroom 2'],['B3','Bedroom 3'],['Stairs','Stairs']]};
+ hand:'G+1',mark:['Master bedroom','MBR'],foot:'Same N as ground floor',door:null,notes:[['MBR','Master bedroom'],['T','Master bath'],['T','Bath 2'],['B2','Bedroom 2'],['B3','Bedroom 3'],['Stairs','Stairs']]};
 const APT={key:'apt',title:'Apartment · Two bedrooms',desc:'A two-bedroom apartment with an open kitchen, a balcony off the living room and a foyer from the corridor: the most common home in the UAE.',sub:'SAMPLE APARTMENT · 2 BEDROOMS',area:'Suite area: 1,260 sq ft',north:58,
- rooms:[['Master bedroom','bed',0,0,34,30],['Bath 1','bath',34,0,14,16],['Walk-in','dress',34,16,14,14],['Kitchen','kitchen',48,0,22,26],['Foyer','porch',70,8,20,22],['Bath 2','bath',70,30,20,14],['Living & dining','living',0,30,58,42],['Bedroom 2','bed',58,44,32,28],['Balcony','patio',8,72,50,14]],
- door:[98,19,88,19],notes:[['MBR','Master bedroom'],['K','Kitchen'],['T','Bath 1'],['T','Bath 2'],['L','Living & dining'],['Entry','door']]};
+ rooms:[['Master bedroom','bed',0,0,34,30],['Bath 1','bath',34,0,14,16],['Walk-in','dress',34,16,14,14],['Kitchen','kitchen',48,0,22,26],['Foyer','porch',70,8,20,22],['Bath 2','bath',70,30,20,14],['Living & dining','living',0,30,58,42],['Passage','passage',48,26,22,4],['','passage',58,30,12,14],['Bedroom 2','bed',58,44,32,28],['Balcony','patio',8,72,50,14]],
+ hand:'2 BHK',mark:['Living & dining','L'],foot:'Entry from corridor',door:[98,19,88,19],notes:[['MBR','Master bedroom'],['K','Kitchen'],['T','Bath 1'],['T','Bath 2'],['L','Living & dining'],['Entry','door']]};
 const PLANS=[TH_G,TH_F,APT];
 const OPEN=new Set(['garden','patio','void']);
 function geom(pl){if(pl._g)return pl._g;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,sx=0,sy=0,n=0;const inF=(x,y)=>pl.rooms.some(r=>!OPEN.has(r[1])&&x>=r[2]&&x<r[2]+r[4]&&y>=r[3]&&y<r[3]+r[5]);
@@ -322,12 +324,12 @@ function geom(pl){if(pl._g)return pl._g;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,sx=0,s
 const brgP=(pl,x,y)=>{const g=geom(pl);return norm(Math.atan2(x-g.cx,-(y-g.cy))*180/Math.PI-pl.north)};
 function cover(pl,r){const cnt=new Array(16).fill(0);let n=0;for(let x=r[2]+.5;x<r[2]+r[4];x+=1)for(let y=r[3]+.5;y<r[3]+r[5];y+=1){cnt[zoneOf(brgP(pl,x,y))]++;n++}return cnt.map((v,i)=>({i,p:v/n})).filter(o=>o.p>.04).sort((a,b)=>b.p-a.p)}
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const FILL={bed:'#f0d982',living:'#f3de8c',dining:'#f3de8c',kitchen:'#efe2b4',bath:'url(#tile)',store:'#e6dcc2',stairs:'#efe2b4',dress:'#ead6a2',garage:'url(#slat)',porch:'#cf8a5c',patio:'#d49470',garden:'url(#grass)',void:'url(#pool)'};
+const FILL={passage:'#efe6c8',bed:'#f0d982',living:'#f3de8c',dining:'#f3de8c',kitchen:'#efe2b4',bath:'url(#tile)',store:'#e6dcc2',stairs:'#efe2b4',dress:'#ead6a2',garage:'url(#slat)',porch:'#cf8a5c',patio:'#d49470',garden:'url(#grass)',void:'url(#pool)'};
 function furniture(g,t,x,y,w,h,R){const s='#5a4a3a',add=(n,a)=>el(n,{fill:'none',stroke:s,'stroke-width':.35,...a},g);
  if(t==='bed'){const bw=Math.min(w,h)*.5,bh=bw*1.15,bx=x+(w-bw)/2,by=y+(h-bh)/2;add('rect',{x:bx,y:by,width:bw,height:bh,fill:'#fff8e6'});add('rect',{x:bx+bw*.1,y:by+bh*.06,width:bw*.36,height:bh*.16,rx:1,fill:'#fff'});add('rect',{x:bx+bw*.54,y:by+bh*.06,width:bw*.36,height:bh*.16,rx:1,fill:'#fff'});el('rect',{x:bx,y:by+bh*.35,width:bw,height:bh*.65,fill:'#b98a5a','fill-opacity':.35},g);add('path',{d:`M${bx} ${by+bh*.35}H${bx+bw}`})}
  if(t==='living'){const cx=x+w/2,cy=y+h/2,sw2=Math.min(w*.6,22),sh=Math.min(h*.5,16);add('path',{d:`M${cx-sw2/2} ${cy-sh/2}v${sh}h${sw2}v${-sh}`,stroke:'#2f4f8f','stroke-width':2.4,'stroke-linecap':'round'});add('rect',{x:cx-sw2*.22,y:cy-sh*.18,width:sw2*.44,height:sh*.45,fill:'#8a5a2b','fill-opacity':.7})}
  if(t==='dining'){const cx=x+w/2,cy=y+h/2,tw=Math.min(w*.5,16),th=Math.min(h*.32,7);add('rect',{x:cx-tw/2,y:cy-th/2,width:tw,height:th,rx:1,fill:'#9a6a3a','fill-opacity':.75});for(let i=0;i<3;i++){const px=cx-tw/2+tw*(i+.5)/3;add('circle',{cx:px,cy:cy-th/2-2,r:1.3,fill:'#fff'});add('circle',{cx:px,cy:cy+th/2+2,r:1.3,fill:'#fff'})}}
- if(t==='kitchen'){add('rect',{x:x+1,y:y+1,width:w-2,height:4,fill:'#fff'});for(let i=0;i<2;i++)for(let j=0;j<2;j++)add('circle',{cx:x+w*.6+i*3,cy:y+2.2+j*1.6,r:.6});add('rect',{x:x+w*.2,y:y+1.6,width:5,height:2.6,rx:.6})}
+ if(t==='kitchen'){const ky=y+h-5;add('rect',{x:x+1,y:ky,width:w-2,height:4,fill:'#fff'});for(let i=0;i<2;i++)for(let j=0;j<2;j++)add('circle',{cx:x+w*.6+i*3,cy:ky+1.2+j*1.6,r:.6});add('rect',{x:x+w*.2,y:ky+.6,width:5,height:2.6,rx:.6})}
  if(t==='bath'){add('rect',{x:x+1,y:y+1,width:Math.min(w-2,6),height:Math.min(h-2,12),rx:1.4,fill:'#fff'});add('ellipse',{cx:x+w-3,cy:y+h-3.4,rx:1.4,ry:1.9,fill:'#fff'})}
  if(t==='stairs'){for(let i=1;i<9;i++)add('path',{d:`M${x+1} ${y+h*i/9}H${x+w-1}`});add('path',{d:`M${x+w/2} ${y+h-1}V${y+2}m-1.4 2 1.4-2 1.4 2`})}
  if(t==='garage'){for(let i=0;i<2;i++){const cx=x+w*(i*2+1)/4,cw=Math.min(w/2-6,11),ch=Math.min(h-6,22);add('rect',{x:cx-cw/2,y:y+(h-ch)/2,width:cw,height:ch,rx:3,fill:'#26394f',stroke:'#1a2636'});add('rect',{x:cx-cw/2+1.4,y:y+(h-ch)/2+ch*.22,width:cw-2.8,height:ch*.2,rx:1,fill:'#7fa3c2',stroke:'none'})}}
@@ -351,7 +353,7 @@ function sheetSVG(pl,mode,opts={}){const g0=geom(pl),W=220,H=280,pw=g0.x1-g0.x0,
  pl.rooms.filter(r=>!OPEN.has(r[1])).forEach(r=>el('rect',{x:X(r[2]),y:Y(r[3]),width:r[4]*s,height:r[5]*s,fill:'none',stroke:'#3b342c','stroke-width':.9},pg));
  const segs=[];pl.rooms.filter(r=>!OPEN.has(r[1])).forEach(r=>{const[,,x,y,w,h]=r;[[x,y,x+w,y,0,-1],[x,y+h,x+w,y+h,0,1],[x,y,x,y+h,-1,0],[x+w,y,x+w,y+h,1,0]].forEach(([a,b,c,e,nx,ny])=>{if(!g0.inF((a+c)/2+nx*.6,(b+e)/2+ny*.6))segs.push(`M${X(a)} ${Y(b)}L${X(c)} ${Y(e)}`)})});
  el('path',{d:segs.join(''),stroke:'#2a241e','stroke-width':2.2,'stroke-linecap':'square',fill:'none'},pg);
- pl.rooms.forEach(r=>{const[n,t,x,y,w]=r;if(t==='garden'||t==='void'||t==='garage')return;const lab=el('text',{x:X(x+w/2),y:Y(y)+3.4,'text-anchor':'middle','font-size':2.5,'font-family':SANS,'font-weight':700,fill:'#4a3f33','letter-spacing':'.3'},pg);lab.textContent=n.toUpperCase()});
+ pl.rooms.forEach(r=>{const[n,t,x,y,w]=r;if(!n||t==='garden'||t==='void'||t==='garage'||t==='passage')return;const lab=el('text',{x:X(x+w/2),y:Y(y)+3.4,'text-anchor':'middle','font-size':2.5,'font-family':SANS,'font-weight':700,fill:'#4a3f33','letter-spacing':'.3'},pg);lab.textContent=n.toUpperCase()});
  if(pl.door){const[x1,y1,x2,y2]=pl.door,a=Math.atan2(Y(y2)-Y(y1),X(x2)-X(x1)),bx=X(x1)-Math.cos(a)*4,by=Y(y1)-Math.sin(a)*4,c=Math.cos(a),sn=Math.sin(a);el('path',{d:`M${bx+c*5} ${by+sn*5}L${bx-sn*3.4} ${by+c*3.4}L${bx+sn*3.4} ${by-c*3.4}Z`,fill:'#1d1d1d'},svg)}
  const at=el('text',{x:W/2,y:H-14,'text-anchor':'middle','font-size':5.6,'font-family':SANS,'font-weight':600,fill:'#2b2b2b'},svg);at.textContent=pl.area;
  const cx=X(g0.cx),cy=Y(g0.cy);
@@ -360,16 +362,36 @@ function sheetSVG(pl,mode,opts={}){const g0=geom(pl),W=220,H=280,pw=g0.x1-g0.x0,
   for(let i=0;i<16;i++){const[x,y]=P(Rr+5.5,pl.north+i*22.5);if(cx+x<6||cx+x>W-6||cy+y<26||cy+y>H-22)continue;const t=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':i%4?3.6:4.8,'font-weight':700,'font-family':SANS,fill:i%4?'#4b5563':'#9a7330'},ring);t.textContent=Z[i]}
   const[nx,ny]=P(Rr,pl.north);el('circle',{cx:nx,cy:ny,r:2,fill:'#c23b33'},ring);
   el('circle',{cx,cy,r:2.6,fill:'#fff',stroke:'#121a2e','stroke-width':.6},svg)}
- else{const pen=el('g',{stroke:'#2d2d33','stroke-linecap':'round',fill:'none'},svg),L=300;
-  for(let i=0;i<16;i++){const a=pl.north+i*22.5-11.25,[ex,ey]=P(L,a),j=(R()-.5)*1.8,[mx,my]=P(L*.35,a+j*.4);el('path',{d:`M${cx} ${cy}Q${cx+mx} ${cy+my+j} ${cx+ex} ${cy+ey}`,'stroke-width':.42+R()*.16,opacity:.72},pen)}
-  const[nx,ny]=P(L,pl.north);el('path',{d:`M${cx-nx} ${cy-ny}L${cx+nx} ${cy+ny}`,'stroke-width':.75,opacity:.85},pen);
-  el('circle',{cx,cy,r:1.6,fill:'#2d2d33',stroke:'none'},pen);
-  const hl=el('g',{'font-family':HAND,fill:'#24346b'},svg);
-  for(let i=0;i<16;i++){const a=pl.north+i*22.5;let r=6;while(r<200){const[x,y]=P(r,a);if(!g0.inF((cx+x-ox)/s,(cy+y-oy)/s))break;r+=1}let[x,y]=P(r+9+R()*4,a);x+=cx;y+=cy;if(x<10||x>W-10||y<28||y>H-24)continue;const t=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':i%4?6.6:8.6,'font-weight':600,transform:`rotate(${(R()-.5)*14} ${x} ${y})`},hl);t.textContent=Z[i]}
-  el('rect',{x:20,y:212,width:180,height:32,fill:'#fbf9f4','fill-opacity':.92},svg);const notes=pl.notes.map(([ab,nm])=>{if(nm==='door'){const b=brgP(pl,pl.door[0],pl.door[1]);return`${ab} – ${Z[zoneOf(b)]}`}const r=pl.rooms.find(q=>q[0]===nm),c=cover(pl,r).filter(o=>o.p>.18).slice(0,2);return`${ab} – ${c.map(o=>Z[o.i]).join(' + ')}`});
-  const nb=el('g',{'font-family':HAND,fill:'#1f2d63'},svg),nm=opts.noteMax??6;notes.slice(0,nm).forEach((t,i)=>{const x=i<3?30:122,y=222+(i%3)*9.6,e=el('text',{x,y,'font-size':7.6,transform:`rotate(-2 ${x} ${y})`},nb);e.textContent=t});
-  const e2=el('text',{x:16,y:36,'font-size':7.6,transform:'rotate(-4 16 36)'},nb);e2.textContent=`N @ ${pl.north}°`}
+ else{
+  // ink: ballpoint edge wobble; graphite: grainy, broken pencil strokes
+  const ink=el('filter',{id:id+'ink',x:'-10%',y:'-10%',width:'120%',height:'120%'},d);el('feTurbulence',{type:'fractalNoise',baseFrequency:1.4,numOctaves:2,seed:7,result:'t'},ink);el('feDisplacementMap',{in:'SourceGraphic',in2:'t',scale:.8,xChannelSelector:'R',yChannelSelector:'G',result:'dp'},ink);el('feGaussianBlur',{in:'dp',stdDeviation:.07},ink);
+  const gr=el('filter',{id:id+'gr',x:'-2%',y:'-2%',width:'104%',height:'104%'},d);el('feTurbulence',{type:'fractalNoise',baseFrequency:2.2,numOctaves:1,seed:11,result:'t'},gr);el('feDisplacementMap',{in:'SourceGraphic',in2:'t',scale:.6,xChannelSelector:'R',yChannelSelector:'G',result:'dp'},gr);el('feColorMatrix',{in:'t',type:'matrix',values:'0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -.55',result:'m'},gr);el('feComposite',{in:'dp',in2:'m',operator:'in'},gr);
+  const INK=['#1c2a6b','#202f73','#1a2664'];
+  const hand=(par,str,x,y,o={})=>{const sz=o.size||7,col=o.color||INK[Math.floor(R()*3)],t=el('text',{x,y,'font-family':HANDF,'font-size':sz,fill:col,stroke:col,'stroke-width':o.w??.16,'stroke-linejoin':'round','text-anchor':o.anchor||'start',transform:`rotate(${o.rot||0} ${x} ${y})`},par);let base=0;[...str].forEach(ch=>{const sp=el('tspan',{},t),dy=(R()-.5)*sz*.09;sp.setAttribute('dy',(dy-base).toFixed(2));base=dy;sp.setAttribute('rotate',((R()-.5)*8).toFixed(1));sp.setAttribute('font-size',(sz*(.92+R()*.16)).toFixed(2));sp.setAttribute('fill-opacity',(.8+R()*.18).toFixed(2));sp.textContent=ch});return t};
+  const wob=(x1,y1,x2,y2,k=.6)=>{const mx=(x1+x2)/2+(R()-.5)*k,my=(y1+y2)/2+(R()-.5)*k;return`M${x1.toFixed(2)} ${y1.toFixed(2)}Q${mx.toFixed(2)} ${my.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`};
+  const loop=(cx0,cy0,rx,ry)=>{let dd='';const n=26,st=R()*6.28,tot=6.28*1.14;for(let k=0;k<=n;k++){const t=st+tot*k/n,j=1+(R()-.5)*.08;const x=cx0+Math.cos(t)*rx*j,y=cy0+Math.sin(t)*ry*j;dd+=(k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}return dd};
+  const edge=a=>{let r=6;while(r<220){const[x,y]=P(r,a);if(!g0.inF((cx+x-ox)/s,(cy+y-oy)/s))break;r+=1}return r};
+  const pen=el('g',{stroke:'#46464e','stroke-linecap':'round',fill:'none',filter:`url(#${id}gr)`},svg);
+  for(let i=0;i<16;i++){const a=pl.north+i*22.5-11.25+(R()-.5)*.8,r0=2.5+R()*2.5,r1=edge(a)+16+R()*16,[sx,sy]=P(r0,a),[ex,ey]=P(r1,a),[px,py]=P(.35,a+90);
+   el('path',{d:wob(cx+sx,cy+sy,cx+ex,cy+ey,.8),'stroke-width':.55,opacity:.7},pen);el('path',{d:wob(cx+sx+px,cy+sy+py,cx+ex*(.82+R()*.12)+px,cy+ey*(.82+R()*.12)+py,.8),'stroke-width':.32,opacity:.4},pen)}
+  {const[nx,ny]=P(edge(pl.north)+40,pl.north),[sx2,sy2]=P(edge(pl.north+180)+30,pl.north+180);el('path',{d:wob(cx+sx2,cy+sy2,cx+nx,cy+ny,.5),'stroke-width':.8,opacity:.85},pen);el('path',{d:wob(cx+sx2*.9+.4,cy+sy2*.9,cx+nx*.95+.4,cy+ny*.95,.5),'stroke-width':.4,opacity:.4},pen)}
+  const hl=el('g',{filter:`url(#${id}ink)`},svg);
+  el('path',{d:loop(cx,cy,1.9,1.9),stroke:INK[0],'stroke-width':.5,fill:'none'},hl);el('path',{d:wob(cx-3,cy,cx+3,cy,.3)+wob(cx,cy-3,cx,cy+3,.3),stroke:INK[0],'stroke-width':.45,fill:'none'},hl);
+  const nmN=Math.min(opts.noteMax??6,pl.notes.length),nx0=W-84,ny0=H-30-nmN*8.6,inNotes=(x,y)=>nmN&&x>nx0-8&&y>ny0-11&&y<H-26;
+  for(let i=0;i<16;i++){const a=pl.north+i*22.5+(R()-.5)*3;let[x,y]=P(edge(a)+10+R()*5,a);x+=cx;y+=cy;if(x<12||x>W-12||y<30||y>H-26||inNotes(x,y))continue;hand(hl,Z[i],x,y+2.4,{size:i%4?7.4:9.6,anchor:'middle',rot:(R()-.5)*16,w:i%4?.14:.2})}
+  // sheet heading in the margin, underlined twice
+  hand(hl,pl.hand,W-30,40,{size:11,anchor:'middle',rot:-4,w:.3});el('path',{d:wob(W-42,44,W-17,43,.6)+wob(W-40,46.2,W-20,45.6,.6),stroke:INK[1],'stroke-width':.45,fill:'none'},hl);
+  hand(hl,`N @ ${pl.north}°`,15,36,{size:8.2,rot:-5,w:.2});
+  // circled room mark written on the plan
+  if(pl.mark){const r=pl.rooms.find(q=>q[0]===pl.mark[0]),mx=X(r[2]+r[4]*.5),my=Y(r[3]+r[5]*.78);hand(hl,pl.mark[1],mx,my+2,{size:7.2,anchor:'middle',rot:-6,w:.22});el('path',{d:loop(mx,my,pl.mark[1].length*1.9+2.6,4.2),stroke:INK[2],'stroke-width':.42,fill:'none'},hl)}
+  const notes=pl.notes.map(([ab,nm])=>{if(nm==='door'){const b=brgP(pl,pl.door[0],pl.door[1]);return[ab,Z[zoneOf(b)]]}const r=pl.rooms.find(q=>q[0]===nm),c=cover(pl,r).filter(o=>o.p>.18).slice(0,2);return[ab,c.map(o=>Z[o.i]).join(' + ')]});
+  const nm=nmN;
+  notes.slice(0,nm).forEach(([ab,z],i)=>{const x=nx0+(R()-.5)*2.4,y=ny0+i*8.6,rot=-3+(R()-.5)*2.4,sz=8+R()*.8;
+   if(pl.corr&&pl.corr[0]===i){const w0=(ab+' – ').length*sz*.42;hand(hl,ab+' – ',x,y,{size:sz,rot});const wx=x+w0,ww=pl.corr[1].length*sz*.55;hand(hl,pl.corr[1],wx,y-.3,{size:sz,rot});el('path',{d:`M${wx-1} ${y-1.8}l${ww*.25} -1.4l${ww*.25} 2.2l${ww*.25} -2l${ww*.3} 1.6`,stroke:INK[0],'stroke-width':.55,fill:'none',transform:`rotate(${rot} ${x} ${y})`},hl);hand(hl,z,wx+ww+3,y,{size:sz,rot})}
+   else hand(hl,`${ab} – ${z}`,x,y,{size:sz,rot})});
+  if(pl.foot)hand(hl,pl.foot,16,H-30,{size:7.4,rot:-3})}
  el('rect',{width:W,height:H,filter:`url(#${id}n)`,fill:'#fff','pointer-events':'none'},svg);
+ {const lg=el('linearGradient',{id:id+'lt',x1:0,y1:0,x2:1,y2:1},d);el('stop',{offset:0,'stop-color':'#fff','stop-opacity':.22},lg);el('stop',{offset:.55,'stop-color':'#fff','stop-opacity':0},lg);el('stop',{offset:1,'stop-color':'#5a4a30','stop-opacity':.09},lg);el('rect',{width:W,height:H,fill:`url(#${id}lt)`,'pointer-events':'none'},svg)}
  return svg}
 $('#heroA').appendChild(sheetSVG(TH_G,'pencil',{noteMax:5,uid:'h'}));$('#heroB').appendChild(sheetSVG(TH_F,'digital',{uid:'h'}));
 const ST={i:0,mode:'pencil'};
